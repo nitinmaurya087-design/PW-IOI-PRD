@@ -2,6 +2,18 @@ import React, { useState } from 'react';
 import { BookOpen, Info, ExternalLink, Layers } from 'lucide-react';
 import { OFFICIAL_SCHOOLS, OFFICIAL_CORE_SKILLSETS, OFFICIAL_URLS } from '../data/pwioiData';
 import DataStatusBadge from './ui/DataStatusBadge';
+import PanoramicSpreadHero from './ui/PanoramicSpreadHero';
+
+const DOMAIN_IMAGES = [
+  '/images/clubs/real/tech-1.jpg',
+  '/images/events/real/bengaluru-4.jpg',
+  '/images/clubs/real/robotics-1.jpg',
+  '/images/events/real/bengaluru-2.jpg',
+  '/images/events/real/lucknow-2.jpg',
+  '/images/clubs/real/content-1.jpg',
+  '/images/clubs/real/business-1.jpg',
+  '/images/events/real/noida-1.jpg',
+];
 
 const DEMO_SEMESTERS = {
   1: ['Sem 1: Programming Foundations & Web Core (Demo)', 'Sem 2: DSA Essentials & UI Prototyping (Demo)'],
@@ -129,15 +141,16 @@ export default function OfficialAcademicsSkills() {
           </div>
         </div>
 
-        {/* All 12 Official Core Skillsets Domains */}
+        {/* All 12 Official Core Skillsets Domains — Panoramic 3D Spread Hero */}
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#0E1116]">
+              <h3 className="font-hand font-bold text-4xl sm:text-5xl text-[#714B67]">
                 12 Verified Core Skillsets Domains
               </h3>
               <p className="text-sm text-[#5F6672] mt-1">
-                Extracted directly from pwioi.club/showcase/skills.
+                Extracted directly from pwioi.club/showcase/skills — scroll below to unspool the 3D
+                polaroid spread.
               </p>
             </div>
 
@@ -158,32 +171,34 @@ export default function OfficialAcademicsSkills() {
               ))}
             </div>
           </div>
+        </div>
+      </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {visibleSkillsets.map((dom) => (
-              <article
-                key={dom.domain}
-                className="bg-white rounded-2xl border border-[#E4E2DA] p-5 flex flex-col gap-3"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h4 className="font-display font-bold text-base text-[#0E1116]">{dom.domain}</h4>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#F2F1EC] text-[#714B67]">
-                    {dom.school}
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {dom.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-1 rounded-full bg-[#FAFAF7] border border-[#E4E2DA] text-xs text-[#374151]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+      <div className="mt-8">
+        <PanoramicSpreadHero
+          eyebrow={schoolFilter === 'ALL' ? 'SOT & SOM Core Skillsets' : `${schoolFilter} Domains`}
+          title="12 Core Skillsets."
+          description="Scroll to unspool every verified PWIOI skill domain across engineering, AI, data, product, marketing, and leadership."
+          items={visibleSkillsets.slice(0, 8).map((dom, idx) => ({
+            src: DOMAIN_IMAGES[idx % DOMAIN_IMAGES.length],
+            alt: dom.domain,
+            badge: dom.school,
+            title: dom.domain,
+            subtitle: dom.skills.slice(0, 3).join(' · '),
+          }))}
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="flex flex-wrap gap-2 justify-center">
+          {visibleSkillsets.map((dom) => (
+            <span
+              key={dom.domain}
+              className="px-3.5 py-2 rounded-full bg-white border border-[#E4E2DA] text-xs font-medium text-[#0E1116]"
+            >
+              <strong className="text-[#714B67]">{dom.school}</strong> · {dom.domain}
+            </span>
+          ))}
         </div>
       </div>
     </section>
