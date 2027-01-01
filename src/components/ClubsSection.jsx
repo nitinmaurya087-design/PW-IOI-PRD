@@ -5,6 +5,7 @@ import { CLUBS, CLUB_SCORING_RULES } from '../data/clubs';
 import { getCampusLabel } from '../data/config';
 import SpatialCardCarousel from './ui/SpatialCardCarousel';
 import InteractiveSelector from './ui/InteractiveSelector';
+import ScrollHighlightText from './ui/ScrollHighlightText';
 
 const OFFICIAL_CLUB_SHOWCASE = [
   {
@@ -169,10 +170,13 @@ export default function ClubsSection({ activeCampus }) {
             <h1 className="font-hand font-bold text-5xl sm:text-6xl text-[#0E1116] leading-[1.02]">
               Find your people.
             </h1>
-            <p className="mt-2 text-sm sm:text-base text-[#5F6672] max-w-xl">
-              Explore our top 6 flagship student collectives in the expanding showcase below — or
-              switch to the live cross-campus Leaderboard.
-            </p>
+            <div className="mt-3 max-w-xl">
+              <ScrollHighlightText
+                color="#0A0B0F"
+                text="Explore our top 6 flagship student collectives in the expanding showcase below — or switch to the live cross-campus Leaderboard."
+                className="text-sm sm:text-base font-medium leading-relaxed"
+              />
+            </div>
           </div>
 
           <div className="inline-flex p-1.5 rounded-full bg-[#F2F1EC] border border-[#E4E2DA] self-start lg:self-auto">
