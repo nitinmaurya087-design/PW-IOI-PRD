@@ -74,7 +74,7 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           transition={{ duration: 0.6, ease: EASE }}
           className="flex flex-col items-center select-none"
         >
-          <h1 className="font-hand font-bold text-8xl sm:text-[9.5rem] lg:text-[11rem] leading-[0.82] text-white drop-shadow-[0_14px_50px_rgba(0,0,0,0.85)]">
+          <h1 className="font-hand font-bold text-8xl sm:text-[9.5rem] lg:text-[11rem] leading-[0.82] text-[#0A0B0F] drop-shadow-[0_0_28px_rgba(255,255,255,0.55)]">
             PW
           </h1>
           <p className="font-hand font-bold text-4xl sm:text-6xl lg:text-7xl leading-none text-[#FACC15] text-center mt-2 drop-shadow-[0_10px_38px_rgba(250,204,21,0.28)]">
@@ -91,13 +91,13 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           <ShinyButton
             onClick={onExploreCampuses}
             size="lg"
-            fillColor="#FACC15"
+            fillColor="#FFFFFF"
             labelColor="#07080B"
-            accentColor="#F97316"
-            accentSoftColor="#FEF08A"
+            accentColor="#CBD5E1"
+            accentSoftColor="#FFFFFF"
             showSpeckle={false}
-            showSheen={true}
-            className="w-full sm:w-auto shadow-[0_10px_34px_rgba(250,204,21,0.24)]"
+            showSheen={false}
+            className="w-full sm:w-auto shadow-[0_10px_30px_rgba(255,255,255,0.16)]"
           >
             <span>Explore Campuses</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
@@ -106,13 +106,13 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           <ShinyButton
             onClick={onOpenVideoModal}
             size="lg"
-            fillColor="#1E1B4B"
-            labelColor="#F8FAFC"
-            accentColor="#38BDF8"
-            accentSoftColor="#A5B4FC"
+            fillColor="#FFFFFF"
+            labelColor="#07080B"
+            accentColor="#CBD5E1"
+            accentSoftColor="#FFFFFF"
             showSpeckle={false}
-            showSheen={true}
-            className="w-full sm:w-auto backdrop-blur-md shadow-[0_10px_34px_rgba(56,189,248,0.18)]"
+            showSheen={false}
+            className="w-full sm:w-auto shadow-[0_10px_30px_rgba(255,255,255,0.16)]"
           >
             <Play className="w-4 h-4 fill-current shrink-0" />
             <span>Watch Our Story</span>
