@@ -9,7 +9,6 @@ import {
   Users,
   CheckCircle2,
   ExternalLink,
-  Info,
 } from 'lucide-react';
 import { OFFICIAL_CAMPUS_LIFE } from '../data/pwioiData';
 import DataStatusBadge from '../components/ui/DataStatusBadge';
@@ -168,17 +167,6 @@ export default function CampusLifePage({ activeCampus = 'all' }) {
             </motion.div>
           </div>
         </motion.div>
-
-        {/* Verification Notice */}
-        <div className="rounded-2xl bg-white/[0.04] border border-white/12 p-4 flex items-start gap-3 text-xs sm:text-sm text-white/75 backdrop-blur-md">
-          <Info className="w-4 h-4 text-[#FDE047] shrink-0 mt-0.5" />
-          <p>
-            Public statistics and facility details below are reproduced from{' '}
-            <strong className="text-white">pwioi.club/campus-life</strong> (verified{' '}
-            {OFFICIAL_CAMPUS_LIFE.lastVerifiedAt}) and should be reconfirmed with admissions before
-            being treated as current intake figures.
-          </p>
-        </div>
 
         {/* 3D Tilt Dark Glass Official Stats Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
