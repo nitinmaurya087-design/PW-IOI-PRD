@@ -92,7 +92,7 @@ function GalleryCard({ card, progress, isMobile }) {
   const scale = useTransform(ease, [0, 1], [0.78, panoramic.scale]);
 
   return (
-    <div className="absolute left-1/2 top-1/2 pointer-events-none" style={{ zIndex: z }}>
+    <div className="absolute left-1/2 top-[63%] pointer-events-none" style={{ zIndex: z }}>
       <motion.div
         className="will-change-transform cursor-pointer pointer-events-auto shadow-2xl shadow-black/50 rounded-xl"
         style={{
@@ -169,9 +169,9 @@ export default function PanoramicSpreadHero({
 
   const { tiltX, tiltY } = usePointerTilt(spread, !reduce);
 
-  const textY = useTransform(progress, [0.15, 1], ['8vh', '-26vh']);
-  const textScale = useTransform(progress, [0.15, 1], [0.88, 1]);
-  const textOpacity = useTransform(progress, [0.3, 0.85], [0, 1]);
+  const textY = useTransform(progress, [0.1, 1], ['0vh', '-2vh']);
+  const textScale = useTransform(progress, [0.1, 1], [0.95, 1]);
+  const textOpacity = useTransform(progress, [0.05, 0.45], [0.85, 1]);
 
   return (
     <section
@@ -203,9 +203,9 @@ export default function PanoramicSpreadHero({
           ))}
         </motion.div>
 
-        {/* Editorial Typography */}
+        {/* Editorial Typography — Fixed cleanly above the 3D card arch with zero clipping */}
         <motion.div
-          className="pointer-events-none absolute z-[5] flex flex-col items-center text-center px-6"
+          className="pointer-events-none absolute top-[18vh] sm:top-[20vh] z-[25] flex flex-col items-center text-center px-6"
           style={{ y: textY, scale: textScale, opacity: textOpacity }}
         >
           <span className="text-xs uppercase tracking-[0.36em] font-mono font-semibold text-[#FDE047] mb-3">
