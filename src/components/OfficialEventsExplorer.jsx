@@ -214,10 +214,6 @@ export default function OfficialEventsExplorer({ activeCampus = 'all', onResetCa
                     Every moment, brought into focus.
                   </h3>
                 </div>
-                <p className="max-w-md text-xs sm:text-sm text-white/80 bg-[#07080B]/65 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/10">
-                  Click any curving frame or select an event below to open its full venue, club,
-                  and description details.
-                </p>
               </div>
             </TiltedGridHero>
 
