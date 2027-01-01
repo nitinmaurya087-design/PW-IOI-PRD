@@ -88,17 +88,7 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           transition={{ duration: 0.65, delay: 0.14, ease: EASE }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 sm:mt-12"
         >
-          <ShinyButton
-            onClick={onExploreCampuses}
-            size="lg"
-            fillColor="#FFFFFF"
-            labelColor="#07080B"
-            accentColor="#CBD5E1"
-            accentSoftColor="#FFFFFF"
-            showSpeckle={false}
-            showSheen={false}
-            className="w-full sm:w-auto shadow-[0_10px_30px_rgba(255,255,255,0.16)]"
-          >
+          <ShinyButton onClick={onExploreCampuses} size="lg" className="w-full sm:w-auto">
             <span>Explore Campuses</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </ShinyButton>
@@ -106,13 +96,10 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           <ShinyButton
             onClick={onOpenVideoModal}
             size="lg"
-            fillColor="#FFFFFF"
-            labelColor="#07080B"
-            accentColor="#CBD5E1"
-            accentSoftColor="#FFFFFF"
-            showSpeckle={false}
-            showSheen={false}
-            className="w-full sm:w-auto shadow-[0_10px_30px_rgba(255,255,255,0.16)]"
+            fillColor="#161A24"
+            accentColor="#2D31FA"
+            accentSoftColor="#818CF8"
+            className="w-full sm:w-auto"
           >
             <Play className="w-4 h-4 fill-current shrink-0" />
             <span>Watch Our Story</span>
