@@ -4,6 +4,18 @@ import { Play, X, ChevronLeft, ChevronRight, Image as ImageIcon, Video } from 'l
 import { GALLERY_ITEMS } from '../data/gallery';
 import { getCampusLabel } from '../data/config';
 import Tilt3DCard from './ui/Tilt3DCard';
+import PanoramicSpreadHero from './ui/PanoramicSpreadHero';
+
+const GALLERY_SPREAD_PHOTOS = [
+  { src: '/images/events/real/bengaluru-1.jpg', alt: 'PWIOI Bengaluru students', badge: 'Bengaluru', title: 'Campus Gathering', subtitle: 'PWIOI Bengaluru' },
+  { src: '/images/events/real/noida-1.jpg', alt: 'PWIOI Noida students', badge: 'Noida', title: 'Student Workshop', subtitle: 'PWIOI Noida' },
+  { src: '/images/events/real/pune-1.jpg', alt: 'PWIOI Pune students', badge: 'Pune', title: 'Cohort Moments', subtitle: 'PWIOI Pune' },
+  { src: '/images/events/real/lucknow-1.jpg', alt: 'PWIOI Lucknow students', badge: 'Lucknow', title: 'Campus Session', subtitle: 'PWIOI Lucknow' },
+  { src: '/images/clubs/real/cultural-1.jpg', alt: 'PWIOI Cultural Club event', badge: 'Culture', title: 'IOI Utsav', subtitle: 'Cultural Club' },
+  { src: '/images/clubs/real/tech-1.jpg', alt: 'PWIOI Tech Club sprint', badge: 'Tech', title: 'Build Sprint', subtitle: 'Tech Club' },
+  { src: '/images/clubs/real/sports-1.jpg', alt: 'PWIOI Sports Club match', badge: 'Sports', title: 'Turf League', subtitle: 'Sports Club' },
+  { src: '/images/clubs/real/robotics-1.jpg', alt: 'PWIOI Robotics lab', badge: 'Robotics', title: 'Hardware Lab', subtitle: 'Robotics Club' },
+];
 
 export default function GallerySection({ activeCampus }) {
   const [mediaFilter, setMediaFilter] = useState('all'); // 'all' | 'photo' | 'video'
@@ -34,13 +46,21 @@ export default function GallerySection({ activeCampus }) {
   const currentItem = lightboxIdx !== null ? items[lightboxIdx] : null;
 
   return (
-    <section id="gallery" className="py-16 sm:py-24 bg-[#0E1116] text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="gallery" className="bg-[#0E1116] text-white">
+      {/* Top 3D Panoramic Polaroid Spread featuring Real PWIOI Student Photos */}
+      <PanoramicSpreadHero
+        eyebrow="04 / Visual Archive"
+        title="Life in Motion."
+        description="Scroll to unspool authentic moments from students across Bengaluru, Noida, Pune, and Lucknow — then explore the full filterable photo & video archive below."
+        items={GALLERY_SPREAD_PHOTOS}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FF4D29] font-semibold mb-3">
-              04 / Visual Archive
+              Full Photo &amp; Video Archive
             </p>
             <h2 className="font-hand font-bold text-5xl sm:text-6xl leading-[1.02]">
               Life in Motion.
