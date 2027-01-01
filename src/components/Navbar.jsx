@@ -56,11 +56,11 @@ export default function Navbar({ onOpenPortal }) {
           : 'bg-[#07080B]/95 backdrop-blur-xl border-b border-white/12 text-white shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-5 h-16 sm:h-18 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link
           to="/"
-          className="flex items-center group shrink-0 min-h-[44px]"
+          className="flex items-center group shrink-0 min-h-[44px] -ml-1 sm:-ml-3"
           aria-label="PW Institute of Innovation — 4-Campus Hub"
         >
           <img
