@@ -4,6 +4,41 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Linkedin, GraduationCap, Briefcase, Tag, MoveHorizontal } from 'lucide-react';
 import { MENTORS } from '../data/mentors';
 
+const FEATURED_LEADERS = [
+  {
+    id: 'scroll-lead-gopal',
+    name: 'Gopal Sharma',
+    photo: '/images/mentors/real/Gopal-Sharma.jpg',
+    roleCompany: 'Chief Operating Officer · PW & PWIOI',
+    education: 'Gold Medalist, IIT-BHU',
+    experience: 'COO at Physics Wallah',
+    tags: ['Leadership', 'Education'],
+    linkedin: 'https://www.linkedin.com/school/pw-ioi',
+  },
+  {
+    id: 'scroll-lead-fraz',
+    name: 'Mohammad Fraz',
+    photo: '/images/mentors/real/Mohammad-Fraz.jpg',
+    roleCompany: 'Head of Academics · PWIOI',
+    education: 'DTU Delhi',
+    experience: 'Ex-Google SDE · Founder, LearnYard',
+    tags: ['Academics', 'Engineering'],
+    linkedin: 'https://www.linkedin.com/school/pw-ioi',
+  },
+  {
+    id: 'scroll-lead-sapna',
+    name: 'Dr. Sapna Nibsaiya',
+    photo: '/images/mentors/real/Dr-Sapna-Nibsaiya.jpg',
+    roleCompany: 'Head, School of Management',
+    education: 'PWIOI Leadership',
+    experience: 'School of Management',
+    tags: ['Management', 'Strategy'],
+    linkedin: 'https://www.linkedin.com/school/pw-ioi',
+  },
+];
+
+const ALL_SCROLL_MENTORS = [...FEATURED_LEADERS, ...MENTORS];
+
 gsap.registerPlugin(ScrollTrigger);
 
 // Awwwards-grade Pinned Horizontal Scroll Gallery (GSAP ScrollTrigger + Lenis)
@@ -53,7 +88,7 @@ export default function MentorsScrollGallery() {
     return () => mm.revert();
   }, []);
 
-  const currentIdx = Math.min(MENTORS.length, Math.max(1, Math.round(progress * (MENTORS.length - 1)) + 1));
+  const currentIdx = Math.min(ALL_SCROLL_MENTORS.length, Math.max(1, Math.round(progress * (ALL_SCROLL_MENTORS.length - 1)) + 1));
 
   return (
     <div
@@ -71,7 +106,7 @@ export default function MentorsScrollGallery() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 md:mb-10">
         <div>
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#FF4D29] font-semibold mb-2">
-            Scroll to glide · 24 Verified Mentors
+            Scroll to glide · {ALL_SCROLL_MENTORS.length} Leaders &amp; Mentors
           </p>
           <h3 className="font-hand font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.02]">
             Industry Mentors Gallery
@@ -84,7 +119,7 @@ export default function MentorsScrollGallery() {
             <MoveHorizontal className="w-4 h-4 text-[#FF4D29]" />
           </span>
           <span className="px-4 py-1.5 rounded-full bg-white/10 border border-white/15 font-mono text-xs font-semibold text-white">
-            {String(currentIdx).padStart(2, '0')} / {MENTORS.length}
+            {String(currentIdx).padStart(2, '0')} / {ALL_SCROLL_MENTORS.length}
           </span>
         </div>
       </div>
@@ -95,7 +130,7 @@ export default function MentorsScrollGallery() {
           ref={trackRef}
           className="flex gap-5 sm:gap-6 w-max will-change-transform pb-4 md:pb-0"
         >
-          {MENTORS.map((m, idx) => (
+          {ALL_SCROLL_MENTORS.map((m, idx) => (
             <article
               key={m.id}
               className="group relative w-[270px] sm:w-[300px] lg:w-[320px] shrink-0 snap-center rounded-3xl overflow-hidden bg-[#161A23] border border-white/12 hover:border-[#FF4D29]/60 transition-colors duration-300 flex flex-col shadow-2xl"
