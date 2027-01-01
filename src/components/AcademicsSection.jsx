@@ -176,7 +176,7 @@ export default function AcademicsSection() {
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#FF4D29] font-semibold mb-3">
               06 / 4-Year Road Journey
             </p>
-            <h1 className="font-hand font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1.0]">
+            <h1 className="font-hand font-bold text-5xl sm:text-6xl lg:text-7xl text-[#FDE047] leading-[1.0] drop-shadow-[0_8px_30px_rgba(253,224,71,0.26)]">
               Learn. Build. Grow.
             </h1>
             <p className="mt-4 text-white/70 max-w-xl text-sm sm:text-base leading-relaxed">

@@ -64,7 +64,7 @@ export default function EventsSection({
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FF4D29] font-semibold mb-3">
               03 / Events &amp; Cross-Campus Feed
             </p>
-            <h2 className="font-hand font-bold text-5xl sm:text-6xl text-[#0E1116] leading-[1.02]">
+            <h2 className="font-hand font-bold text-5xl sm:text-6xl text-[#EAB308] leading-[1.02] drop-shadow-[0_4px_14px_rgba(234,179,8,0.28)]">
               {activeCampus === 'all'
                 ? "What's happening."
                 : `${getCampusLabel(activeCampus)} events.`}

@@ -211,7 +211,7 @@ export default function PanoramicSpreadHero({
           <span className="text-xs uppercase tracking-[0.36em] font-mono font-semibold text-[#FDE047] mb-3">
             {eyebrow}
           </span>
-          <h2 className="font-hand font-bold text-5xl sm:text-6xl lg:text-7xl text-white leading-none">
+          <h2 className="font-hand font-bold text-5xl sm:text-6xl lg:text-7xl text-[#2DD4BF] leading-none drop-shadow-[0_8px_30px_rgba(45,212,191,0.28)]">
             {title}
           </h2>
           <p className="mt-4 max-w-[46ch] text-xs sm:text-sm text-white/75 leading-relaxed">

@@ -62,7 +62,7 @@ export default function GallerySection({ activeCampus }) {
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FF4D29] font-semibold mb-3">
               Full Photo &amp; Video Archive
             </p>
-            <h2 className="font-hand font-bold text-5xl sm:text-6xl leading-[1.02]">
+            <h2 className="font-hand font-bold text-5xl sm:text-6xl text-[#2DD4BF] leading-[1.02] drop-shadow-[0_6px_26px_rgba(45,212,191,0.28)]">
               Life in Motion.
             </h2>
           </div>
