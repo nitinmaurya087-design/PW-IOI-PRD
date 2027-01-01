@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Linkedin, Award } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
+import CommunityFeedSection from '../components/CommunityFeedSection';
 import ClosingCTASection from '../components/ClosingCTASection';
 import ScrollHighlightText from '../components/ui/ScrollHighlightText';
 import ShinyButton from '../components/ui/ShinyButton';
@@ -55,7 +56,7 @@ const SCHOOL_HEADS = [
   },
 ];
 
-export default function HomePage({ onOpenVideoModal }) {
+export default function HomePage({ onOpenVideoModal, activeCampus = 'all', onChangeCampus }) {
   const navigate = useNavigate();
 
   return (
@@ -102,6 +103,12 @@ export default function HomePage({ onOpenVideoModal }) {
           </div>
         </div>
       </section>
+
+      {/* Unified Campus Community Feed (All 4 Campuses + Dynamic Filters) */}
+      <CommunityFeedSection
+        activeCampus={activeCampus}
+        onChangeCampus={onChangeCampus}
+      />
 
       {/* Luxury Odoo Plum-to-Teal Portrait Leadership & HODs Showcase (ALL 5 with portraits + 3D tilt!) */}
       <section className="py-20 sm:py-28 bg-gradient-to-br from-[#2B1726] via-[#4A2545] to-[#0D2E35] text-white border-t border-white/10">

@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2027-01-01",
+  "notes": "Manifest of local assets currently stored in public/. All real media assets came from user-provided Google Drive links or direct uploads; official pwioi.club pages are not bulk-scraped without explicit licensing.",
+  "assets": [
+    {
+      "filename": "public/videos/hero-orientation-trimmed.mp4",
+      "sourceUrl": "User-provided Google Drive video (trimmed past 12s)",
+      "sourcePage": "Hero / About (/)",
+      "purpose": "Dark spotlight hero background video",
+      "downloadStatus": "local",
+      "officialOrPlaceholder": "user-provided-real-media"
+    },
+    {
+      "filename": "public/images/campuses/hero-orientation-poster.jpg",
+      "sourceUrl": "Frame extracted from hero-orientation-trimmed.mp4",
+      "sourcePage": "Hero / About (/)",
+      "purpose": "Hero video poster fallback",
+      "downloadStatus": "local",
+      "officialOrPlaceholder": "user-provided-real-media"
+    },
+    {
+      "filename": "public/images/mentors/real/Gopal-Sharma.jpg",
+      "sourceUrl": "User-provided Google Drive folder",
+      "sourcePage": "Leadership (/, /mentors)",
+      "purpose": "Gopal Sharma portrait",
+      "downloadStatus": "local",
+      "officialOrPlaceholder": "user-provided-real-media"
+    },
+    {
+      "filename": "public/images/mentors/real/Mohammad-Fraz.jpg",
+      "sourceUrl": "User-provided Google Drive folder",
+      "sourcePage": "Leadership (/, /mentors)",
+      "purpose": "Mohammad Fraz portrait",
+      "downloadStatus": "local",
+      "officialOrPlaceholder": "user-provided-real-media"
+    },
+    {
+      "filename": "public/images/mentors/real/Dr-Sapna-Nibsaiya.jpg",
+      "sourceUrl": "User-provided upload",
+      "sourcePage": "Leadership (/, /mentors)",
+      "purpose": "Dr. Sapna Nibsaiya portrait",
+      "downloadStatus": "local",
+      "officialOrPlaceholder": "user-provided-real-media"
+    },
+    {
+      "filename": "public/images/mentors/real/Himanshu-Shekar.jpg",
+      "sourceUrl": "User-provided upload (upscaled 1080x1070)",
+      "sourcePage": "Leadership (/)",
+      "purpose": "Himanshu Shekar portrait",
+      "downloadStatus": "local",
+      "officialOrPlaceholder": "user-provided-real-media"
+    },
+    {
+      "filename": "public/images/mentors/real/Amrit-Raj.jpg",
+      "sourceUrl": "User-provided Google Drive folder",
+      "sourcePage": "Leadership (/)",
+      "purpose": "Amrit Raj portrait",
+      "downloadStatus": "local",
+      "officialOrPlaceholder": "user-provided-real-media"
+    },
+    {
+      "filename": "public/images/events/real/",
+      "sourceUrl": "User-provided Google Drive event folders (13 real photos: Bengaluru, Noida, Pune, Lucknow)",
+      "sourcePage": "Events (/events), Community Feed (/), Gallery (/gallery)",
+      "purpose": "City-labeled event photography",
+      "downloadStatus": "local",
+      "officialOrPlaceholder": "user-provided-real-media"
+    },
+    {
+      "filename": "public/images/clubs/real/",
+      "sourceUrl": "User-provided Google Drive clubs folder (14 real photos across 7 clubs)",
+      "sourcePage": "Clubs (/clubs), Events (/events)",
+      "purpose": "Student club photography",
+      "downloadStatus": "local",
+      "officialOrPlaceholder": "user-provided-real-media"
+    },
+    {
+      "filename": "Dr. Satishpuri Gosavi & 5 Official Mentors avatars",
+      "sourceUrl": "https://www.pwioi.club/",
+      "sourcePage": "Mentors & Leadership (/mentors)",
+      "purpose": "Neutral initials avatar placeholder (no invented portraits)",
+      "downloadStatus": "placeholder",
+      "officialOrPlaceholder": "placeholder"
+    }
+  ]
+}

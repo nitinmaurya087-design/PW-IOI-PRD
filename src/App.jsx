@@ -5,12 +5,18 @@ import { X } from 'lucide-react';
 import Navbar from './components/Navbar';
 import CampusSwitcher from './components/CampusSwitcher';
 import HomePage from './pages/HomePage';
+import CampusLifePage from './pages/CampusLifePage';
+import OutcomesPage from './pages/OutcomesPage';
 import CampusCardsSection from './components/CampusCardsSection';
 import EventsSection from './components/EventsSection';
+import OfficialEventsExplorer from './components/OfficialEventsExplorer';
 import GallerySection from './components/GallerySection';
 import ClubsSection from './components/ClubsSection';
+import OfficialClubsDirectory from './components/OfficialClubsDirectory';
 import AcademicsSection from './components/AcademicsSection';
+import OfficialAcademicsSkills from './components/OfficialAcademicsSkills';
 import MentorsSection from './components/MentorsSection';
+import OfficialLeadershipAndMentors from './components/OfficialLeadershipAndMentors';
 import PortalDrawer from './components/PortalDrawer';
 import Footer from './components/Footer';
 import SmoothScroll from './components/SmoothScroll';
@@ -103,10 +109,30 @@ export default function App() {
 
       <main>
         <Routes>
-          {/* Dedicated Home / About Page — Clean & Uncluttered */}
+          {/* Dedicated Home / About Page — Hero + About + Unified Campus Community Feed */}
           <Route
             path="/"
-            element={<HomePage onOpenVideoModal={() => setReelOpen(true)} />}
+            element={
+              <HomePage
+                onOpenVideoModal={() => setReelOpen(true)}
+                activeCampus={activeCampus}
+                onChangeCampus={(slug) => handleChangeCampus(slug, false)}
+              />
+            }
+          />
+
+          {/* Dedicated Campus Life Page (Official Campus Life Content) */}
+          <Route
+            path="/campus-life"
+            element={
+              <PageFrame
+                showSwitcher
+                activeCampus={activeCampus}
+                onChangeCampus={(slug) => handleChangeCampus(slug, false)}
+              >
+                <CampusLifePage activeCampus={activeCampus} />
+              </PageFrame>
+            }
           />
 
           {/* Dedicated Four Campuses Page */}
@@ -144,6 +170,10 @@ export default function App() {
                     navigate(`/gallery${campusSlug !== 'all' ? `?campus=${campusSlug}` : ''}`);
                   }}
                 />
+                <OfficialEventsExplorer
+                  activeCampus={activeCampus}
+                  onResetCampus={() => handleChangeCampus('all', false)}
+                />
               </PageFrame>
             }
           />
@@ -173,6 +203,7 @@ export default function App() {
                 onChangeCampus={(slug) => handleChangeCampus(slug, false)}
               >
                 <ClubsSection activeCampus={activeCampus} />
+                <OfficialClubsDirectory />
               </PageFrame>
             }
           />
@@ -183,21 +214,34 @@ export default function App() {
             element={
               <PageFrame dark>
                 <AcademicsSection />
+                <OfficialAcademicsSkills />
               </PageFrame>
             }
           />
 
-          {/* Dedicated Leadership & 24 Mentors Page */}
+          {/* Dedicated Leadership & Mentors Page */}
           <Route
             path="/mentors"
             element={
               <PageFrame>
+                <OfficialLeadershipAndMentors />
                 <MentorsSection />
               </PageFrame>
             }
           />
 
+          {/* Dedicated Student Stories & Outcomes (Rockstars) Page */}
+          <Route
+            path="/rockstars"
+            element={
+              <PageFrame>
+                <OutcomesPage />
+              </PageFrame>
+            }
+          />
+
           {/* Legacy PRD Route Redirects */}
+          <Route path="/showcase/skills" element={<Navigate to="/academics" replace />} />
           <Route path="/students/soh" element={<Navigate to="/academics" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

@@ -7,12 +7,14 @@ import TextRoll from './ui/TextRoll';
 
 const NAV_LINKS = [
   { to: '/', label: 'About' },
-  { to: '/events', label: 'Events' },
-  { to: '/academics', label: 'Academics' },
-  { to: '/clubs', label: 'Clubs' },
   { to: '/campuses', label: 'Campuses' },
+  { to: '/campus-life', label: 'Life' },
+  { to: '/events', label: 'Events' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/clubs', label: 'Clubs' },
+  { to: '/academics', label: 'Academics' },
   { to: '/mentors', label: 'Mentors' },
+  { to: '/rockstars', label: 'Rockstars' },
 ];
 
 // Pages with a dark top hero/canvas keep transparent light-text header until scrolled
@@ -90,7 +92,7 @@ export default function Navbar({ onOpenPortal }) {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `relative px-3 py-2 rounded-full text-sm font-medium transition-colors min-h-[40px] flex items-center ${
+                `relative px-2.5 py-2 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors min-h-[40px] flex items-center ${
                   isActive
                     ? useLightText
                       ? 'text-white'
