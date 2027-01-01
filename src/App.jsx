@@ -16,7 +16,6 @@ import OfficialClubsDirectory from './components/OfficialClubsDirectory';
 import AcademicsSection from './components/AcademicsSection';
 import OfficialAcademicsSkills from './components/OfficialAcademicsSkills';
 import MentorsSection from './components/MentorsSection';
-import OfficialLeadershipAndMentors from './components/OfficialLeadershipAndMentors';
 import PortalDrawer from './components/PortalDrawer';
 import Footer from './components/Footer';
 import SmoothScroll from './components/SmoothScroll';
@@ -227,7 +226,6 @@ export default function App() {
             path="/mentors"
             element={
               <PageFrame>
-                <OfficialLeadershipAndMentors />
                 <MentorsSection />
               </PageFrame>
             }
