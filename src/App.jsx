@@ -236,7 +236,7 @@ export default function App() {
           <Route
             path="/rockstars"
             element={
-              <PageFrame>
+              <PageFrame dark>
                 <OutcomesPage />
               </PageFrame>
             }

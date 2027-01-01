@@ -18,7 +18,7 @@ const NAV_LINKS = [
 ];
 
 // Pages with a dark top hero/canvas keep transparent light-text header until scrolled
-const DARK_TOP_ROUTES = new Set(['/', '/gallery', '/academics', '/campuses']);
+const DARK_TOP_ROUTES = new Set(['/', '/gallery', '/academics', '/campuses', '/campus-life', '/rockstars']);
 
 export default function Navbar({ onOpenPortal }) {
   const location = useLocation();
