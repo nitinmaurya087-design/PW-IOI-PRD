@@ -161,55 +161,70 @@ export default function OfficialEventsExplorer({ activeCampus = 'all', onResetCa
           </a>
         </p>
 
-        {/* Grid */}
+        {/* Editorial Bento Grid (matching reference model: first card featured wide) */}
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filtered.map((evt) => (
-              <article
-                key={evt.id}
-                onClick={() => setSelectedEvent(evt)}
-                className="group bg-white rounded-3xl overflow-hidden border border-[#E4E2DA] hover:border-[#714B67]/50 hover:shadow-xl transition-all cursor-pointer flex flex-col"
-              >
-                <div className="relative aspect-[16/10] bg-[#1D222D] overflow-hidden">
-                  <img
-                    src={evt.image}
-                    alt={evt.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0E1116]/80 backdrop-blur-md text-white text-[10px] font-mono uppercase tracking-wider">
-                    {evt.category}
-                  </span>
-                </div>
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                      <DataStatusBadge status={evt.dataStatus} />
-                      <span className="text-[11px] font-mono text-[#5F6672] flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {evt.displayDate}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {filtered.map((evt, idx) => {
+              const isFeatured = idx === 0;
+              return (
+                <article
+                  key={evt.id}
+                  onClick={() => setSelectedEvent(evt)}
+                  className={`group bg-white rounded-3xl overflow-hidden border border-[#E4E2DA] hover:border-[#714B67]/50 hover:shadow-xl transition-all cursor-pointer flex flex-col ${
+                    isFeatured ? 'md:col-span-2 lg:flex-row' : ''
+                  }`}
+                >
+                  <div
+                    className={`relative bg-[#1D222D] overflow-hidden shrink-0 ${
+                      isFeatured
+                        ? 'aspect-[16/10] lg:w-[52%] lg:aspect-auto min-h-[240px]'
+                        : 'aspect-[16/10]'
+                    }`}
+                  >
+                    <img
+                      src={evt.image}
+                      alt={evt.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-[#0E1116]/80 backdrop-blur-md text-white text-[10px] font-mono uppercase tracking-wider">
+                      {evt.category}
+                    </span>
+                  </div>
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <DataStatusBadge status={evt.dataStatus} />
+                        <span className="text-[11px] font-mono text-[#5F6672] flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          {evt.displayDate}
+                        </span>
+                      </div>
+                      <h3
+                        className={`font-display font-bold text-[#0E1116] group-hover:text-[#714B67] transition-colors leading-snug ${
+                          isFeatured ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'
+                        }`}
+                      >
+                        {evt.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#5F6672] mt-2 leading-relaxed line-clamp-3">
+                        {evt.description}
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-[#E4E2DA] flex items-center justify-between gap-2">
+                      <span className="text-xs font-mono text-[#4A515E] flex items-center gap-1 truncate">
+                        <MapPin className="w-3.5 h-3.5 text-[#017E84] shrink-0" />
+                        <span className="truncate">{evt.location || evt.campusDisplay}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#0E1116] group-hover:text-[#FF4D29] shrink-0">
+                        <span>View details</span>
+                        <ArrowUpRight className="w-4 h-4" />
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-lg text-[#0E1116] group-hover:text-[#714B67] transition-colors">
-                      {evt.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#5F6672] mt-1.5 line-clamp-2">
-                      {evt.description}
-                    </p>
                   </div>
-                  <div className="pt-3 border-t border-[#E4E2DA] flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono text-[#4A515E] flex items-center gap-1 truncate">
-                      <MapPin className="w-3.5 h-3.5 text-[#017E84] shrink-0" />
-                      <span className="truncate">{evt.location || evt.campusDisplay}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E1116] group-hover:text-[#FF4D29] shrink-0">
-                      <span>Details</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         ) : (
           <div className="rounded-3xl bg-white border border-[#E4E2DA] p-12 text-center">
