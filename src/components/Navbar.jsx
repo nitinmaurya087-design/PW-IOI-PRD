@@ -46,14 +46,14 @@ export default function Navbar({ onOpenPortal }) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const useLightText = isDarkTop && !scrolled;
+  const useLightText = true;
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        useLightText
-          ? 'bg-gradient-to-b from-[#0E1116]/85 via-[#0E1116]/40 to-transparent text-white'
-          : 'bg-[#FAFAF7]/95 backdrop-blur-md border-b border-[#E4E2DA] text-[#0E1116]'
+        isDarkTop && !scrolled
+          ? 'bg-gradient-to-b from-[#050608]/95 via-[#07080B]/75 to-transparent text-white border-b border-white/5'
+          : 'bg-[#07080B]/95 backdrop-blur-xl border-b border-white/12 text-white shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
