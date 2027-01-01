@@ -1,17 +1,9 @@
-import React, { useState } from 'react';
-import { BookOpen, Info, ExternalLink, Layers } from 'lucide-react';
+import React from 'react';
+import { ExternalLink } from 'lucide-react';
 import { OFFICIAL_SCHOOLS, OFFICIAL_URLS } from '../data/pwioiData';
 import DataStatusBadge from './ui/DataStatusBadge';
 
-const DEMO_SEMESTERS = {
-  1: ['Sem 1: Programming Foundations & Web Core (Demo)', 'Sem 2: DSA Essentials & UI Prototyping (Demo)'],
-  2: ['Sem 3: Systems, SQL & API Engineering (Demo)', 'Sem 4: Applied ML & Product Analytics (Demo)'],
-  3: ['Sem 5: LLMs, Cloud & DevOps Pipelines (Demo)', 'Sem 6: Industry Internship Preparation (Demo)'],
-  4: ['Sem 7: Capstone Engineering Studio (Demo)', 'Sem 8: Pre-Placement Residency (Demo)'],
-};
-
 export default function OfficialAcademicsSkills() {
-  const [selectedYear, setSelectedYear] = useState(1);
 
   return (
     <section className="relative py-16 sm:py-24 bg-[#07080B] text-white border-t border-white/10 overflow-hidden">
@@ -109,56 +101,6 @@ export default function OfficialAcademicsSkills() {
                 </article>
               );
             })}
-          </div>
-        </div>
-
-        {/* Interactive Demo Year / Semester Explorer in Matching Dark Obsidian Style */}
-        <div className="rounded-3xl bg-[#0E1116] border border-white/15 p-6 sm:p-8 space-y-5 shadow-2xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="font-display font-bold text-2xl text-white flex items-center gap-2">
-                <Layers className="w-5 h-5 text-[#FDE047]" />
-                <span>Year &amp; Semester Explorer</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-white/65 mt-1">
-                Interactive curriculum preview demonstrating year-by-year progression.
-              </p>
-            </div>
-            <DataStatusBadge status="demo" tone="dark" compact={false} />
-          </div>
-
-          <div className="rounded-2xl bg-[#FDE047]/10 border border-[#FDE047]/25 p-3.5 flex items-start gap-2.5 text-xs text-[#FEF08A]">
-            <Info className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>Detailed semester curriculum requires official academic verification.</span>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {[1, 2, 3, 4].map((yr) => (
-              <button
-                key={yr}
-                type="button"
-                onClick={() => setSelectedYear(yr)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border cursor-pointer min-h-[40px] transition-all ${
-                  selectedYear === yr
-                    ? 'bg-[#FDE047] text-[#07080B] border-[#FDE047]'
-                    : 'bg-white/[0.05] text-white/80 border-white/15 hover:bg-white/[0.12]'
-                }`}
-              >
-                Year {yr}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {DEMO_SEMESTERS[selectedYear].map((sem) => (
-              <div
-                key={sem}
-                className="p-4 rounded-2xl bg-white/[0.05] border border-white/12 flex items-center gap-3 text-white/90"
-              >
-                <BookOpen className="w-5 h-5 text-[#2DD4BF] shrink-0" />
-                <span className="text-sm font-medium">{sem}</span>
-              </div>
-            ))}
           </div>
         </div>
       </div>
