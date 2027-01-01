@@ -53,8 +53,9 @@ export default function OfficialEventsExplorer({ activeCampus = 'all', onResetCa
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#714B67] font-semibold mb-2">
               Verified Event Archive (March–May 2026)
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#0E1116]">
-              Official Events Directory ({OFFICIAL_EVENTS_2026.length})
+            <h2 className="font-hand font-bold text-5xl sm:text-6xl text-[#714B67] leading-[1.02]">
+              Official Events Directory{' '}
+              <span className="text-[#017E84]">({OFFICIAL_EVENTS_2026.length})</span>
             </h2>
             <p className="text-sm text-[#5F6672] mt-2 max-w-2xl">
               Click any event card to open full venue, description, related club, and campus
