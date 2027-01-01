@@ -21,9 +21,9 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
     <section
       id="top"
       ref={containerRef}
-      className="relative min-h-[100svh] bg-[#0B0D12] text-white overflow-hidden flex flex-col justify-between"
+      className="relative min-h-[100svh] bg-[#07080B] text-white overflow-hidden flex flex-col justify-center"
     >
-      {/* Background Real PWIOI Orientation 2026 Video */}
+      {/* Background Real PWIOI Orientation 2026 Video — Dark Moody Mode with Center Spotlight */}
       <motion.div
         style={shouldReduceMotion ? {} : { y: mediaY }}
         className="absolute inset-0 z-0 pointer-events-none"
@@ -35,29 +35,49 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           muted
           playsInline
           poster={SITE_CONFIG.media.heroPosterUrl}
-          className="w-full h-full object-cover opacity-70 scale-[1.03]"
+          className="w-full h-full object-cover opacity-80 brightness-[0.48] contrast-[1.12] saturate-[0.72] scale-[1.03]"
           aria-hidden="true"
         >
           <source src={SITE_CONFIG.media.heroVideoUrl} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-br from-[#2B1726]/72 via-[#0B0D12]/35 to-[#017E84]/45" />
+
+        {/* Radial Center Spotlight: center stays gently visible/illuminated while all 4 sides fade into deep obsidian dark */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 58% at 50% 48%, rgba(7,8,11,0.12) 0%, rgba(7,8,11,0.48) 52%, rgba(7,8,11,0.88) 82%, #07080B 100%)',
+          }}
+        />
+
+        {/* Soft subtle light glow right behind center text so 'PW Institute of Innovation' stays luminous */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 46% 36% at 50% 50%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 45%, transparent 75%)',
+          }}
+        />
+
+        {/* Deep Top & Bottom Edge Vignette */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07080B]/85 via-transparent to-[#07080B]" />
+
+        {/* Deep Left & Right Side Vignette */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07080B]/80 via-transparent to-[#07080B]/80" />
       </motion.div>
 
-      {/* Top Spacer for Fixed Navbar */}
-      <div className="h-20 shrink-0" />
-
-      {/* ONE Clean Vertical Flex Column — Zero Overlap on Any Screen Height! */}
-      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center my-auto py-10 flex flex-col items-center justify-center">
+      {/* Center Content — Crisp Light Focus Over Dark-Mode Video */}
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center pt-20 pb-12 flex flex-col items-center justify-center">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
           className="flex flex-col items-center select-none"
         >
-          <h1 className="font-hand font-bold text-8xl sm:text-[9.5rem] lg:text-[11rem] leading-[0.82] text-white/90 drop-shadow-[0_10px_40px_rgba(0,0,0,0.55)]">
+          <h1 className="font-hand font-bold text-8xl sm:text-[9.5rem] lg:text-[11rem] leading-[0.82] text-white drop-shadow-[0_14px_50px_rgba(0,0,0,0.85)]">
             PW
           </h1>
-          <p className="font-hand font-bold text-4xl sm:text-6xl lg:text-7xl leading-none text-[#FDE047]/90 text-center mt-2 drop-shadow-[0_8px_30px_rgba(0,0,0,0.6)]">
+          <p className="font-hand font-bold text-4xl sm:text-6xl lg:text-7xl leading-none text-white/95 text-center mt-2 drop-shadow-[0_10px_36px_rgba(0,0,0,0.85)]">
             Institute of Innovation
           </p>
         </motion.div>
@@ -68,7 +88,17 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           transition={{ duration: 0.65, delay: 0.14, ease: EASE }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 sm:mt-12"
         >
-          <ShinyButton onClick={onExploreCampuses} size="lg" className="w-full sm:w-auto">
+          <ShinyButton
+            onClick={onExploreCampuses}
+            size="lg"
+            fillColor="#FFFFFF"
+            labelColor="#07080B"
+            accentColor="#CBD5E1"
+            accentSoftColor="#FFFFFF"
+            showSpeckle={false}
+            showSheen={false}
+            className="w-full sm:w-auto shadow-[0_10px_32px_rgba(255,255,255,0.14)]"
+          >
             <span>Explore Campuses</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </ShinyButton>
@@ -76,36 +106,18 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           <ShinyButton
             onClick={onOpenVideoModal}
             size="lg"
-            fillColor="#161A24"
-            accentColor="#2D31FA"
-            accentSoftColor="#818CF8"
-            className="w-full sm:w-auto"
+            fillColor="rgba(255,255,255,0.10)"
+            labelColor="#FFFFFF"
+            accentColor="#E2E8F0"
+            accentSoftColor="#FFFFFF"
+            showSpeckle={false}
+            showSheen={false}
+            className="w-full sm:w-auto backdrop-blur-md"
           >
             <Play className="w-4 h-4 fill-current shrink-0" />
             <span>Watch Our Story</span>
           </ShinyButton>
         </motion.div>
-      </div>
-
-      {/* Bottom Hairline Bar: CENTERED Stats (No sound/pause clutter!) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full pb-8 pt-6 border-t border-white/15">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-5 max-w-4xl mx-auto text-center">
-          {[
-            { value: '820+', label: 'Students' },
-            { value: '4', label: 'Campuses' },
-            { value: '28', label: 'Student Clubs' },
-            { value: '24', label: 'Industry Mentors' },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <div className="font-hand font-bold text-3xl sm:text-4xl tracking-tight text-white">
-                {stat.value}
-              </div>
-              <div className="text-xs font-mono uppercase tracking-[0.12em] text-white/65 mt-0.5">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
