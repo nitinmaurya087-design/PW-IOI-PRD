@@ -7,12 +7,12 @@ import TextRoll from './ui/TextRoll';
 
 const NAV_LINKS = [
   { to: '/', label: 'About' },
-  { to: '/campuses', label: 'Campuses' },
-  { to: '/campus-life', label: 'Life' },
   { to: '/events', label: 'Events' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/clubs', label: 'Clubs' },
   { to: '/academics', label: 'Academics' },
+  { to: '/campuses', label: 'Campuses' },
+  { to: '/campus-life', label: 'Life' },
   { to: '/mentors', label: 'Mentors' },
   { to: '/rockstars', label: 'Rockstars' },
 ];
