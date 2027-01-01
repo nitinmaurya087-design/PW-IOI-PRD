@@ -28,13 +28,12 @@ export default function Footer({ onOpenPortal }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           {/* Brand & Official Contact */}
           <div>
-            <Link to="/" className="flex items-center gap-2.5 mb-4">
-              <span className="w-9 h-9 rounded-lg bg-[#FF4D29] text-white font-display font-bold text-sm flex items-center justify-center">
-                PW
-              </span>
-              <span className="font-display font-bold text-xl">
-                IOI<span className="text-[#FF4D29]">.club</span>
-              </span>
+            <Link to="/" className="inline-flex items-center mb-4">
+              <img
+                src="/images/pwioi-logo.png"
+                alt="PW Institute of Innovation — 4-Campus Hub"
+                className="h-11 w-auto object-contain select-none"
+              />
             </Link>
             <p className="text-sm text-white/65 leading-relaxed mb-4">
               Student-powered campus hub uniting PW Institute of Innovation across Bengaluru,

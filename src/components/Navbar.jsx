@@ -57,31 +57,17 @@ export default function Navbar({ onOpenPortal }) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
-        {/* Brand */}
+        {/* Brand Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 group shrink-0 min-h-[44px]"
-          aria-label="PWIOI.club Home"
+          className="flex items-center group shrink-0 min-h-[44px]"
+          aria-label="PW Institute of Innovation — 4-Campus Hub"
         >
-          <span
-            className={`w-8 h-8 rounded-lg flex items-center justify-center font-display font-bold text-sm tracking-tight transition-colors ${
-              useLightText ? 'bg-[#FF4D29] text-white' : 'bg-[#0E1116] text-white'
-            }`}
-          >
-            PW
-          </span>
-          <div className="leading-none">
-            <span className="font-display font-bold text-base sm:text-lg tracking-tight">
-              IOI<span className="text-[#FF4D29]">.club</span>
-            </span>
-            <span
-              className={`block text-[10px] font-mono uppercase tracking-[0.14em] mt-0.5 ${
-                useLightText ? 'text-white/70' : 'text-[#5F6672]'
-              }`}
-            >
-              4-Campus Hub
-            </span>
-          </div>
+          <img
+            src="/images/pwioi-logo.png"
+            alt="PW Institute of Innovation — 4-Campus Hub"
+            className="h-9 sm:h-10 w-auto object-contain select-none"
+          />
         </Link>
 
         {/* Desktop Nav */}
