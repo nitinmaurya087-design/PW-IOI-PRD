@@ -8,6 +8,45 @@ import ShinyButton from './ui/ShinyButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const CAMPUS_ACCENTS = {
+  bengaluru: {
+    text: 'text-[#FF6B4A]',
+    border: 'border-[#FF4D29]/45',
+    glow: 'from-[#FF4D29]/22 via-[#714B67]/12 to-transparent',
+    pill: 'bg-[#FF4D29]/15 text-[#FF9B85] border-[#FF4D29]/30',
+    activeCard: 'bg-gradient-to-br from-[#2A141A] to-[#0E1116] border-[#FF4D29]/60 shadow-[0_0_28px_rgba(255,77,41,0.22)]',
+    accentHex: '#FF4D29',
+    softHex: '#FF9253',
+  },
+  noida: {
+    text: 'text-[#2DD4BF]',
+    border: 'border-[#2DD4BF]/40',
+    glow: 'from-[#017E84]/25 via-[#2DD4BF]/10 to-transparent',
+    pill: 'bg-[#2DD4BF]/15 text-[#99F6E4] border-[#2DD4BF]/30',
+    activeCard: 'bg-gradient-to-br from-[#0A2528] to-[#0E1116] border-[#2DD4BF]/60 shadow-[0_0_28px_rgba(45,212,191,0.20)]',
+    accentHex: '#017E84',
+    softHex: '#5EEAD4',
+  },
+  pune: {
+    text: 'text-[#A5B4FC]',
+    border: 'border-[#818CF8]/40',
+    glow: 'from-[#4F46E5]/25 via-[#7C3AED]/12 to-transparent',
+    pill: 'bg-[#6366F1]/18 text-[#C7D2FE] border-[#818CF8]/30',
+    activeCard: 'bg-gradient-to-br from-[#171636] to-[#0E1116] border-[#818CF8]/60 shadow-[0_0_28px_rgba(129,140,248,0.22)]',
+    accentHex: '#6366F1',
+    softHex: '#C4B5FD',
+  },
+  lucknow: {
+    text: 'text-[#FDE047]',
+    border: 'border-[#FACC15]/40',
+    glow: 'from-[#CA8A04]/22 via-[#F59E0B]/10 to-transparent',
+    pill: 'bg-[#FACC15]/15 text-[#FEF08A] border-[#FACC15]/30',
+    activeCard: 'bg-gradient-to-br from-[#28200A] to-[#0E1116] border-[#FACC15]/60 shadow-[0_0_28px_rgba(250,204,21,0.20)]',
+    accentHex: '#F59E0B',
+    softHex: '#FEF08A',
+  },
+};
+
 export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
   const containerRef = useRef(null);
   const [inViewId, setInViewId] = useState(CAMPUSES[0].id);
@@ -118,37 +157,48 @@ export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
     <section
       ref={containerRef}
       id="campuses"
-      className="py-16 sm:py-24 bg-[#FAFAF7] overflow-x-clip"
+      className="relative py-16 sm:py-24 bg-[#07080B] text-white overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Ambient Dark Plum + Teal Atmospheric Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/4 w-[520px] h-[520px] rounded-full bg-[#714B67]/20 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-64 right-0 w-[480px] h-[480px] rounded-full bg-[#017E84]/18 blur-[120px]"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#FF4D29] font-semibold mb-3">
               01 / Campus Discovery
             </p>
-            <h1 className="font-hand font-bold text-5xl sm:text-6xl lg:text-7xl text-[#0E1116] leading-[1.0]">
+            <h1 className="font-hand font-bold text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.0]">
               Four Campuses.
               <br />
-              One Community.
+              <span className="text-[#FDE047]">One Community.</span>
             </h1>
           </div>
           <div className="flex flex-col items-start lg:items-end gap-3">
-            <p className="text-[#5F6672] max-w-md text-sm sm:text-base leading-relaxed lg:text-right">
+            <p className="text-white/70 max-w-md text-sm sm:text-base leading-relaxed lg:text-right">
               Scroll down to explore all four PWIOI hubs in detail — or jump straight to any city
               below.
             </p>
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#0E1116]/70">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/60">
               <span>Scroll to explore all 4</span>
-              <ChevronDown className="w-4 h-4 text-[#FF4D29] animate-bounce" />
+              <ChevronDown className="w-4 h-4 text-[#FDE047] animate-bounce" />
             </span>
           </div>
         </div>
 
-        {/* Jump Index Strip (Highlights Live as You Scroll!) */}
+        {/* Jump Index Strip (Highlights Live with City Color Glow as You Scroll!) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-16 sm:mb-20">
           {CAMPUSES.map((c, idx) => {
             const isCurrent = inViewId === c.id;
+            const accent = CAMPUS_ACCENTS[c.id] || CAMPUS_ACCENTS.bengaluru;
             return (
               <button
                 key={c.id}
@@ -156,23 +206,19 @@ export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
                 onClick={() => scrollToCampus(c.id)}
                 className={`text-left rounded-2xl p-4 border transition-all duration-300 cursor-pointer ${
                   isCurrent
-                    ? 'bg-[#0E1116] text-white border-[#0E1116] shadow-lg'
-                    : 'bg-white text-[#0E1116] border-[#E4E2DA] hover:border-[#0E1116]/40'
+                    ? `${accent.activeCard} text-white`
+                    : 'bg-white/[0.04] text-white/85 border-white/10 hover:bg-white/[0.08] hover:border-white/25'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
                   <span
                     className={`text-[11px] font-mono font-bold ${
-                      isCurrent ? 'text-[#FF4D29]' : 'text-[#5F6672]'
+                      isCurrent ? accent.text : 'text-white/50'
                     }`}
                   >
                     0{idx + 1} / {c.code}
                   </span>
-                  <span
-                    className={`text-[10px] font-mono ${
-                      isCurrent ? 'text-white/70' : 'text-[#5F6672]'
-                    }`}
-                  >
+                  <span className="text-[10px] font-mono text-white/55">
                     {c.students} students
                   </span>
                 </div>
@@ -187,18 +233,21 @@ export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
           {CAMPUSES.map((campus, idx) => {
             const reverse = idx % 2 === 1;
             const isGlobalActive = activeCampus === campus.id;
+            const accent = CAMPUS_ACCENTS[campus.id] || CAMPUS_ACCENTS.bengaluru;
             return (
               <article
                 key={campus.id}
                 id={`campus-story-${campus.id}`}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center scroll-mt-32"
+                className={`relative rounded-[32px] p-5 sm:p-8 lg:p-10 border border-white/10 bg-gradient-to-br ${accent.glow} backdrop-blur-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center scroll-mt-32`}
               >
                 {/* Media Column with GSAP clip-path + scale lens reveal & 3D Tilt */}
                 <div
                   className={`lg:col-span-7 ${reverse ? 'lg:order-2' : 'lg:order-1'}`}
                 >
-                  <Tilt3DCard maxTilt={4} className="rounded-[28px]">
-                    <div className="campus-reveal-media relative aspect-[16/10] rounded-[28px] overflow-hidden bg-[#0E1116] border border-[#E4E2DA] shadow-2xl">
+                  <Tilt3DCard maxTilt={4} className="rounded-[24px]">
+                    <div
+                      className={`campus-reveal-media relative aspect-[16/10] rounded-[24px] overflow-hidden bg-[#0E1116] border ${accent.border} shadow-2xl`}
+                    >
                       <img
                         src={campus.image}
                         onError={(e) => {
@@ -208,10 +257,10 @@ export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
                         loading="lazy"
                         className="campus-reveal-img w-full h-full object-cover will-change-transform"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1116]/75 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#07080B]/85 via-transparent to-transparent" />
 
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                        <span className="px-3 py-1 rounded-full bg-[#0E1116]/80 backdrop-blur-md text-white text-[11px] font-mono font-semibold border border-white/15">
+                        <span className="px-3 py-1 rounded-full bg-[#07080B]/80 backdrop-blur-md text-white text-[11px] font-mono font-semibold border border-white/15">
                           0{idx + 1} · {campus.code}
                         </span>
                         <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-[11px] font-mono">
@@ -223,7 +272,9 @@ export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
                         <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight">
                           {campus.name}
                         </h2>
-                        <span className="text-xs font-mono text-white/80">{campus.state}</span>
+                        <span className={`text-xs font-mono font-semibold ${accent.text}`}>
+                          {campus.state}
+                        </span>
                       </div>
                     </div>
                   </Tilt3DCard>
@@ -236,54 +287,56 @@ export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
                   }`}
                 >
                   <div className="flex items-center gap-2.5 mb-3">
-                    <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#FF4D29] font-semibold">
+                    <span
+                      className={`text-xs font-mono uppercase tracking-[0.16em] font-semibold ${accent.text}`}
+                    >
                       Campus 0{idx + 1} / 0{CAMPUSES.length}
                     </span>
                     {isGlobalActive && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#0F8A5F]/12 text-[#0F8A5F] text-[10px] font-mono font-semibold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-semibold">
                         Selected
                       </span>
                     )}
                   </div>
 
-                  <h3 className="font-hand font-bold text-4xl sm:text-5xl text-[#0E1116] leading-tight">
+                  <h3 className="font-hand font-bold text-4xl sm:text-5xl text-white leading-tight">
                     PWIOI {campus.name}
                   </h3>
 
-                  <p className="flex items-start gap-2 text-sm text-[#5F6672] mt-2.5 mb-5">
-                    <MapPin className="w-4 h-4 text-[#FF4D29] shrink-0 mt-0.5" />
+                  <p className="flex items-start gap-2 text-sm text-white/65 mt-2.5 mb-5">
+                    <MapPin className={`w-4 h-4 shrink-0 mt-0.5 ${accent.text}`} />
                     <span>{campus.address}</span>
                   </p>
 
-                  <p className="text-base sm:text-lg font-medium text-[#0E1116] leading-snug mb-3">
+                  <p className="text-base sm:text-lg font-medium text-white/95 leading-snug mb-3">
                     {campus.tagline}
                   </p>
-                  <p className="text-sm sm:text-base text-[#5F6672] leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-white/70 leading-relaxed mb-6">
                     {campus.description}
                   </p>
 
                   {/* Stats */}
-                  <div className="grid grid-cols-3 gap-3 py-4 px-2 rounded-2xl bg-white border border-[#E4E2DA] mb-6 text-center">
+                  <div className="grid grid-cols-3 gap-3 py-4 px-2 rounded-2xl bg-white/[0.05] border border-white/12 mb-6 text-center backdrop-blur-md">
                     <div>
-                      <div className="font-display font-bold text-xl sm:text-2xl text-[#0E1116] flex items-center justify-center gap-1">
-                        <Users className="w-4 h-4 text-[#5F6672]" />
+                      <div className="font-display font-bold text-xl sm:text-2xl text-white flex items-center justify-center gap-1">
+                        <Users className={`w-4 h-4 ${accent.text}`} />
                         {campus.students}
                       </div>
-                      <div className="text-[11px] font-mono text-[#5F6672] mt-0.5">Students</div>
+                      <div className="text-[11px] font-mono text-white/55 mt-0.5">Students</div>
                     </div>
-                    <div className="border-x border-[#E4E2DA]">
-                      <div className="font-display font-bold text-xl sm:text-2xl text-[#0E1116] flex items-center justify-center gap-1">
-                        <Layers className="w-4 h-4 text-[#5F6672]" />
+                    <div className="border-x border-white/12">
+                      <div className="font-display font-bold text-xl sm:text-2xl text-white flex items-center justify-center gap-1">
+                        <Layers className={`w-4 h-4 ${accent.text}`} />
                         {campus.clubsCount}
                       </div>
-                      <div className="text-[11px] font-mono text-[#5F6672] mt-0.5">Clubs</div>
+                      <div className="text-[11px] font-mono text-white/55 mt-0.5">Clubs</div>
                     </div>
                     <div>
-                      <div className="font-display font-bold text-xl sm:text-2xl text-[#0E1116] flex items-center justify-center gap-1">
-                        <Calendar className="w-4 h-4 text-[#5F6672]" />
+                      <div className="font-display font-bold text-xl sm:text-2xl text-white flex items-center justify-center gap-1">
+                        <Calendar className={`w-4 h-4 ${accent.text}`} />
                         {campus.upcomingEventsCount}
                       </div>
-                      <div className="text-[11px] font-mono text-[#5F6672] mt-0.5">Upcoming</div>
+                      <div className="text-[11px] font-mono text-white/55 mt-0.5">Upcoming</div>
                     </div>
                   </div>
 
@@ -292,7 +345,7 @@ export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
                     {campus.highlights.map((h) => (
                       <span
                         key={h}
-                        className="px-3 py-1 rounded-full bg-[#F2F1EC] text-[#262B35] text-xs font-medium"
+                        className={`px-3 py-1 rounded-full border text-xs font-medium ${accent.pill}`}
                       >
                         {h}
                       </span>
@@ -303,6 +356,9 @@ export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
                   <ShinyButton
                     onClick={() => onSelectCampus(campus.id, true)}
                     size="md"
+                    fillColor="#11131A"
+                    accentColor={accent.accentHex}
+                    accentSoftColor={accent.softHex}
                     className="w-full sm:w-auto"
                   >
                     <span>Explore {campus.name} Events &amp; Feed</span>

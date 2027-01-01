@@ -140,6 +140,7 @@ export default function App() {
             path="/campuses"
             element={
               <PageFrame
+                dark
                 showSwitcher
                 activeCampus={activeCampus}
                 onChangeCampus={(slug) => handleChangeCampus(slug, false)}
