@@ -54,7 +54,7 @@ export default function OfficialEventsExplorer({ activeCampus = 'all', onResetCa
               Verified Event Archive (March–May 2026)
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#0E1116]">
-              Official 17 Events Directory
+              Official Events Directory ({OFFICIAL_EVENTS_2026.length})
             </h2>
             <p className="text-sm text-[#5F6672] mt-2 max-w-2xl">
               Click any event card to open full venue, description, related club, and campus
@@ -84,7 +84,7 @@ export default function OfficialEventsExplorer({ activeCampus = 'all', onResetCa
                   : 'bg-white text-[#4A515E] border-[#E4E2DA] hover:border-[#714B67]'
               }`}
             >
-              Past Events (17 Official)
+              Past Events ({OFFICIAL_EVENTS_2026.length} Official)
             </button>
           </div>
         </div>

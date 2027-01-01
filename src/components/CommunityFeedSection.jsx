@@ -10,20 +10,20 @@ import DataStatusBadge from './ui/DataStatusBadge';
 import EventDetailModal from './EventDetailModal';
 import ImageStreamHero from './ui/ImageStreamHero';
 
-// 12 authentic local PWIOI campus, event, and club photos for the 3D perspective corridor
+// Photos moved from removed cards + authentic local PWIOI campus & club photos for the 3D corridor
 const STREAM_IMAGES = [
+  { src: '/images/events/real/bengaluru-4.jpg', alt: 'PWIOI Bengaluru student achievement highlight' },
+  { src: '/images/events/real/bengaluru-2.jpg', alt: 'PWIOI Student Samvaad discussion' },
+  { src: '/images/clubs/real/cultural-1.jpg', alt: 'PWIOI IOI Utsav celebration' },
+  { src: '/images/clubs/real/sports-1.jpg', alt: 'PWIOI Cricket and Football event' },
+  { src: '/images/clubs/real/cultural-2.jpg', alt: 'PWIOI Movie Evening gathering' },
+  { src: '/images/events/real/pune-1.jpg', alt: 'PWIOI GARUDA 1.0 workshop' },
   { src: '/images/events/real/bengaluru-1.jpg', alt: 'PWIOI Bengaluru campus moment' },
   { src: '/images/clubs/real/tech-1.jpg', alt: 'PWIOI Tech Club build sprint' },
   { src: '/images/events/real/noida-1.jpg', alt: 'PWIOI Noida campus event' },
   { src: '/images/clubs/real/robotics-1.jpg', alt: 'PWIOI Robotics Club hardware lab' },
-  { src: '/images/events/real/pune-1.jpg', alt: 'PWIOI Pune student gathering' },
   { src: '/images/clubs/real/business-1.jpg', alt: 'PWIOI Business Club pitch session' },
   { src: '/images/events/real/lucknow-1.jpg', alt: 'PWIOI Lucknow campus workshop' },
-  { src: '/images/clubs/real/cultural-1.jpg', alt: 'PWIOI Cultural Club performance' },
-  { src: '/images/events/real/bengaluru-2.jpg', alt: 'PWIOI Bengaluru student session' },
-  { src: '/images/clubs/real/content-1.jpg', alt: 'PWIOI Content Club photothon' },
-  { src: '/images/events/real/pune-2.jpg', alt: 'PWIOI Pune workshop activity' },
-  { src: '/images/clubs/real/sports-1.jpg', alt: 'PWIOI Sports Club tournament' },
 ];
 
 export default function CommunityFeedSection({
