@@ -10,35 +10,95 @@ import {
   CheckCircle2,
   ExternalLink,
   Info,
+  Sparkles,
+  Trophy,
+  Camera,
 } from 'lucide-react';
 import { OFFICIAL_CAMPUS_LIFE } from '../data/pwioiData';
 import DataStatusBadge from '../components/ui/DataStatusBadge';
+import Tilt3DCard from '../components/ui/Tilt3DCard';
+import InteractiveSelector from '../components/ui/InteractiveSelector';
 import { getCampusLabel } from '../data/config';
+
+const LIFE_MOMENTS = [
+  {
+    id: 'life-diversity',
+    title: 'Cultural Unity',
+    subtitle: 'Students from 6+ states building & celebrating together',
+    image: '/images/clubs/real/cultural-1.jpg',
+    icon: Sparkles,
+  },
+  {
+    id: 'life-sports',
+    title: 'Sports & Turf',
+    subtitle: 'INPL cricket, football turf, badminton & modern gym',
+    image: '/images/clubs/real/sports-1.jpg',
+    icon: Trophy,
+  },
+  {
+    id: 'life-community',
+    title: 'Community & Drives',
+    subtitle: 'Social welfare campaigns & civic impact outreach',
+    image: '/images/clubs/real/social-welfare-1.jpg',
+    icon: Users,
+  },
+  {
+    id: 'life-media',
+    title: 'Stories & The Scroll',
+    subtitle: 'Student filmmaking, photography & Volume I magazine',
+    image: '/images/clubs/real/content-1.jpg',
+    icon: Camera,
+  },
+];
 
 export default function CampusLifePage({ activeCampus = 'all' }) {
   const showHostel = activeCampus === 'all' || activeCampus === 'bengaluru';
 
   return (
-    <section id="campus-life" className="py-16 sm:py-24 bg-[#FAFAF7]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section id="campus-life" className="relative py-16 sm:py-24 bg-[#FAFAF7] overflow-x-clip">
+      {/* Subtle Ambient Animated Glow Orbs */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ y: [0, -18, 0], x: [0, 12, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute top-10 -left-24 w-80 h-80 rounded-full bg-[#FDE047]/25 blur-[95px]"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={{ y: [0, 20, 0], x: [0, -14, 0] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute top-80 -right-20 w-96 h-96 rounded-full bg-[#017E84]/12 blur-[110px]"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-16">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+          >
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#FF4D29] font-semibold mb-3">
               Campus Life &amp; Facilities
             </p>
-            <h1 className="font-hand font-bold text-5xl sm:text-6xl lg:text-7xl text-[#0E1116] leading-[1.02]">
+            <h1 className="font-hand font-bold text-6xl sm:text-7xl lg:text-8xl text-[#EAB308] leading-[0.98] drop-shadow-[0_4px_16px_rgba(234,179,8,0.28)]">
               {activeCampus === 'all'
                 ? 'Life at PWIOI.'
                 : `Life at ${getCampusLabel(activeCampus)}.`}
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-[#5F6672] max-w-2xl leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base font-medium text-[#0A0B0F] max-w-2xl leading-relaxed">
               Verified campus-life overview extracted from the official PWIOI Campus Life page,
               including diversity stats, Bengaluru hostel facilities, dining schedule, sports, and
               student publication highlights.
             </p>
-          </div>
-          <div className="flex flex-col items-start lg:items-end gap-2">
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex flex-col items-start lg:items-end gap-2"
+          >
             <DataStatusBadge status="official" compact={false} />
             <a
               href={OFFICIAL_CAMPUS_LIFE.sourceUrl}
@@ -49,8 +109,25 @@ export default function CampusLifePage({ activeCampus = 'all' }) {
               <span>Source: pwioi.club/campus-life</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
-          </div>
+          </motion.div>
         </div>
+
+        {/* Interactive Expanding Moments Accordion */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          className="rounded-3xl bg-[#0E1116] p-4 sm:p-6 shadow-2xl border border-[#0E1116]"
+        >
+          <div className="flex items-center justify-between px-2 pb-4 text-white">
+            <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#FDE047] font-semibold">
+              Interactive Moments Strip
+            </span>
+            <span className="text-[11px] font-mono text-white/60">Click any panel to expand</span>
+          </div>
+          <InteractiveSelector items={LIFE_MOMENTS} />
+        </motion.div>
 
         {/* Verification Notice */}
         <div className="rounded-2xl bg-white border border-[#E4E2DA] p-4 flex items-start gap-3 text-xs sm:text-sm text-[#4A515E]">
@@ -62,32 +139,41 @@ export default function CampusLifePage({ activeCampus = 'all' }) {
           </p>
         </div>
 
-        {/* Official Stats Grid */}
+        {/* 3D Tilt Official Stats Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {OFFICIAL_CAMPUS_LIFE.stats.map((stat, idx) => (
-            <motion.div
+            <Tilt3DCard
               key={stat.label}
-              initial={{ opacity: 0, y: 14 }}
+              as="article"
+              maxTilt={6}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.3, delay: idx * 0.04 }}
-              className="bg-white rounded-2xl border border-[#E4E2DA] p-5 flex flex-col justify-between gap-3"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              className="bg-white rounded-2xl border border-[#E4E2DA] hover:border-[#EAB308]/60 hover:shadow-xl transition-colors p-5 flex flex-col justify-between gap-3"
             >
               <div className="font-display font-bold text-3xl sm:text-4xl text-[#714B67]">
                 {stat.value}
               </div>
               <div className="space-y-1.5">
-                <p className="text-xs sm:text-sm font-medium text-[#0E1116]">{stat.label}</p>
+                <p className="text-xs sm:text-sm font-semibold text-[#0E1116]">{stat.label}</p>
                 <DataStatusBadge status={stat.status} />
               </div>
-            </motion.div>
+            </Tilt3DCard>
           ))}
         </div>
 
-        {/* Diversity & Hostel Grid */}
+        {/* Diversity & Hostel Grid with 3D Tilt */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Diversity */}
-          <div className="rounded-3xl bg-gradient-to-br from-[#2B1726] via-[#4A2545] to-[#0D2E35] text-white p-7 sm:p-9 shadow-xl flex flex-col justify-between">
+          <Tilt3DCard
+            as="article"
+            maxTilt={3}
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            className="rounded-3xl bg-gradient-to-br from-[#2B1726] via-[#4A2545] to-[#0D2E35] text-white p-7 sm:p-9 shadow-xl flex flex-col justify-between"
+          >
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-mono uppercase tracking-wider mb-5">
                 <Users className="w-3.5 h-3.5 text-[#FDE047]" />
@@ -120,10 +206,17 @@ export default function CampusLifePage({ activeCampus = 'all' }) {
               </div>
               <BookOpen className="w-8 h-8 text-white/50 shrink-0" />
             </div>
-          </div>
+          </Tilt3DCard>
 
-          {/* Hostel Life (Bengaluru Campus Only) */}
-          <div className="rounded-3xl bg-white border border-[#E4E2DA] p-7 sm:p-9 shadow-sm">
+          <Tilt3DCard
+            as="article"
+            maxTilt={3}
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            className="rounded-3xl bg-white border border-[#E4E2DA] p-7 sm:p-9 shadow-sm"
+          >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2F1EC] text-[#714B67] text-[11px] font-mono uppercase tracking-wider font-semibold mb-5">
               <Home className="w-3.5 h-3.5" />
               <span>Bengaluru Campus Only</span>
@@ -150,13 +243,20 @@ export default function CampusLifePage({ activeCampus = 'all' }) {
                 ))}
               </ul>
             )}
-          </div>
+          </Tilt3DCard>
         </div>
 
-        {/* Dining, Sports & Infrastructure */}
+        {/* Dining, Sports & Infrastructure with 3D Tilt */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Dining */}
-          <div className="rounded-3xl bg-white border border-[#E4E2DA] p-6 sm:p-7">
+          <Tilt3DCard
+            as="article"
+            maxTilt={5}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4 }}
+            className="rounded-3xl bg-white border border-[#E4E2DA] hover:shadow-xl transition-shadow p-6 sm:p-7"
+          >
             <div className="w-11 h-11 rounded-2xl bg-[#FF4D29]/10 text-[#FF4D29] flex items-center justify-center mb-4">
               <Utensils className="w-5 h-5" />
             </div>
@@ -176,10 +276,17 @@ export default function CampusLifePage({ activeCampus = 'all' }) {
                 </div>
               ))}
             </div>
-          </div>
+          </Tilt3DCard>
 
-          {/* Sports */}
-          <div className="rounded-3xl bg-white border border-[#E4E2DA] p-6 sm:p-7">
+          <Tilt3DCard
+            as="article"
+            maxTilt={5}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4, delay: 0.08 }}
+            className="rounded-3xl bg-white border border-[#E4E2DA] hover:shadow-xl transition-shadow p-6 sm:p-7"
+          >
             <div className="w-11 h-11 rounded-2xl bg-[#017E84]/10 text-[#017E84] flex items-center justify-center mb-4">
               <Dumbbell className="w-5 h-5" />
             </div>
@@ -194,10 +301,17 @@ export default function CampusLifePage({ activeCampus = 'all' }) {
                 </span>
               ))}
             </div>
-          </div>
+          </Tilt3DCard>
 
-          {/* Infrastructure */}
-          <div className="rounded-3xl bg-white border border-[#E4E2DA] p-6 sm:p-7">
+          <Tilt3DCard
+            as="article"
+            maxTilt={5}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4, delay: 0.16 }}
+            className="rounded-3xl bg-white border border-[#E4E2DA] hover:shadow-xl transition-shadow p-6 sm:p-7"
+          >
             <div className="w-11 h-11 rounded-2xl bg-[#714B67]/10 text-[#714B67] flex items-center justify-center mb-4">
               <Building2 className="w-5 h-5" />
             </div>
@@ -212,7 +326,7 @@ export default function CampusLifePage({ activeCampus = 'all' }) {
                 </span>
               ))}
             </div>
-          </div>
+          </Tilt3DCard>
         </div>
       </div>
     </section>
