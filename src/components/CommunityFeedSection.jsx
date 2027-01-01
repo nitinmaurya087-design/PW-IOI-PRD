@@ -54,10 +54,6 @@ export default function CommunityFeedSection() {
           </div>
 
           <div className="flex flex-col items-center gap-4">
-            <p className="max-w-xl text-sm sm:text-base text-white/85 bg-[#0B0D12]/60 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/10 leading-relaxed">
-              Explore verified PWIOI workshops, seminars, club events, student activities, and
-              outcomes from Bengaluru, Noida, Pune, and Lucknow.
-            </p>
             <ShinyButton onClick={() => navigate('/events')} size="md">
               <span>Explore All Events &amp; Directory</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
