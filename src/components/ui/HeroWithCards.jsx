@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
-const ROTATIONS = [-22, -11, 0, 11, 22];
+const ROTATIONS = [-18, -9, 0, 9, 18];
 const DELAYS = [0.55, 0.4, 0.25, 0.4, 0.55];
 const Z_INDICES = [10, 20, 30, 20, 10];
 
@@ -14,6 +14,17 @@ export default function HeroWithCards({
   cards = [],
 }) {
   const displayCards = cards.slice(0, 5);
+  const [step, setStep] = useState(195);
+
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      setStep(w < 640 ? 78 : w < 1024 ? 135 : 195);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
 
   return (
     <div className="relative w-full bg-[#07080B] text-white flex flex-col items-center pt-16 sm:pt-20 pb-0 text-center px-4 overflow-hidden">
@@ -93,7 +104,7 @@ export default function HeroWithCards({
             style={{
               rotate: ROTATIONS[i] ?? 0,
               zIndex: Z_INDICES[i] ?? 10,
-              transform: `translateX(${(i - 2) * (typeof window !== 'undefined' && window.innerWidth < 640 ? 58 : 118)}px)`,
+              x: (i - 2) * step,
             }}
           >
             <div className="relative w-40 h-60 sm:w-52 sm:h-72 md:w-56 md:h-80 overflow-hidden rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.65)] ring-1 ring-white/20 bg-[#161A23] transition-transform duration-300 group-hover:-translate-y-4">
