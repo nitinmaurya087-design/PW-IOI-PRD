@@ -162,6 +162,10 @@ export default function App() {
                 activeCampus={activeCampus}
                 onChangeCampus={(slug) => handleChangeCampus(slug, false)}
               >
+                <OfficialEventsExplorer
+                  activeCampus={activeCampus}
+                  onResetCampus={() => handleChangeCampus('all', false)}
+                />
                 <EventsSection
                   events={events}
                   activeCampus={activeCampus}
@@ -170,10 +174,6 @@ export default function App() {
                     handleChangeCampus(campusSlug, false);
                     navigate(`/gallery${campusSlug !== 'all' ? `?campus=${campusSlug}` : ''}`);
                   }}
-                />
-                <OfficialEventsExplorer
-                  activeCampus={activeCampus}
-                  onResetCampus={() => handleChangeCampus('all', false)}
                 />
               </PageFrame>
             }
