@@ -2,11 +2,11 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 
 function RevealWord({ word, progress, range, color }) {
-  const opacity = useTransform(progress, range, [0.24, 1]);
+  const opacity = useTransform(progress, range, [0.32, 1]);
   return (
     <motion.span
       style={{ opacity, color }}
-      className="inline-block mr-[0.26em] transition-opacity duration-150 hover:!opacity-100 cursor-default"
+      className="inline-block mr-[0.26em] transition-all duration-150 hover:!opacity-100 hover:scale-[1.04] cursor-default"
     >
       {word}
     </motion.span>

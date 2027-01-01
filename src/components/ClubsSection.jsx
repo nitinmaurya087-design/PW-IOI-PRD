@@ -167,7 +167,7 @@ export default function ClubsSection({ activeCampus }) {
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FF4D29] font-semibold mb-3">
               05 / Student Clubs &amp; Leaderboard
             </p>
-            <h1 className="font-hand font-bold text-5xl sm:text-6xl text-[#0E1116] leading-[1.02]">
+            <h1 className="font-hand font-bold text-5xl sm:text-6xl text-[#714B67] leading-[1.02]">
               Find your people.
             </h1>
             <div className="mt-3 max-w-xl">
