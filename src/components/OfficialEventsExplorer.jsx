@@ -217,19 +217,22 @@ export default function OfficialEventsExplorer({ activeCampus = 'all', onResetCa
               </div>
             </TiltedGridHero>
 
-            {/* Quick Clickable Index Row so every filtered event is 1-tap accessible */}
-            <div className="flex flex-wrap items-center gap-2">
+            {/* Quick Clickable Index Row — Dark Obsidian Animated Pills */}
+            <div className="flex flex-wrap items-center gap-2.5 p-4 sm:p-5 rounded-3xl bg-[#07080B] border border-white/10 shadow-xl">
               {filtered.map((evt) => (
-                <button
+                <motion.button
                   key={evt.id}
                   type="button"
+                  whileHover={{ y: -2, scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                   onClick={() => setSelectedEvent(evt)}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#E4E2DA] hover:border-[#714B67] hover:shadow-md transition-all text-xs font-medium text-[#0E1116] cursor-pointer min-h-[40px]"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#11131A] border border-white/15 hover:border-[#FDE047]/70 hover:shadow-[0_6px_22px_rgba(253,224,71,0.20)] transition-colors text-xs font-medium text-white cursor-pointer min-h-[42px]"
                 >
-                  <span className="font-semibold">{evt.title}</span>
-                  <span className="text-[10px] font-mono text-[#5F6672]">{evt.displayDate}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#714B67]" />
-                </button>
+                  <span className="font-semibold text-white">{evt.title}</span>
+                  <span className="text-[10px] font-mono text-[#2DD4BF]">{evt.displayDate}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#FDE047]" />
+                </motion.button>
               ))}
             </div>
           </div>
