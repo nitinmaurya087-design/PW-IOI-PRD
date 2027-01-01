@@ -17,38 +17,24 @@ import {
 import { OFFICIAL_CAMPUS_LIFE } from '../data/pwioiData';
 import DataStatusBadge from '../components/ui/DataStatusBadge';
 import Tilt3DCard from '../components/ui/Tilt3DCard';
-import InteractiveSelector from '../components/ui/InteractiveSelector';
 import { getCampusLabel } from '../data/config';
 
-const LIFE_MOMENTS = [
-  {
-    id: 'life-diversity',
-    title: 'Cultural Unity',
-    subtitle: 'Students from 6+ states building & celebrating together',
-    image: '/images/clubs/real/cultural-1.jpg',
-    icon: Sparkles,
-  },
-  {
-    id: 'life-sports',
-    title: 'Sports & Turf',
-    subtitle: 'INPL cricket, football turf, badminton & modern gym',
-    image: '/images/clubs/real/sports-1.jpg',
-    icon: Trophy,
-  },
-  {
-    id: 'life-community',
-    title: 'Community & Drives',
-    subtitle: 'Social welfare campaigns & civic impact outreach',
-    image: '/images/clubs/real/social-welfare-1.jpg',
-    icon: Users,
-  },
-  {
-    id: 'life-media',
-    title: 'Stories & The Scroll',
-    subtitle: 'Student filmmaking, photography & Volume I magazine',
-    image: '/images/clubs/real/content-1.jpg',
-    icon: Camera,
-  },
+const FILMSTRIP_ROW_1 = [
+  { title: 'Cultural Unity', tag: 'Fest & Arts', image: '/images/clubs/real/cultural-1.jpg' },
+  { title: 'Sports & Turf', tag: 'INPL Cricket', image: '/images/clubs/real/sports-1.jpg' },
+  { title: 'Build Sprints', tag: 'Tech Club', image: '/images/clubs/real/tech-1.jpg' },
+  { title: 'Bengaluru Hub', tag: 'Campus Life', image: '/images/events/real/bengaluru-1.jpg' },
+  { title: 'Robotics Lab', tag: 'Hardware', image: '/images/clubs/real/robotics-1.jpg' },
+  { title: 'Pune Cohort', tag: 'Community', image: '/images/events/real/pune-1.jpg' },
+];
+
+const FILMSTRIP_ROW_2 = [
+  { title: 'Civic Impact', tag: 'Social Welfare', image: '/images/clubs/real/social-welfare-1.jpg' },
+  { title: 'The Scroll', tag: 'Content Club', image: '/images/clubs/real/content-1.jpg' },
+  { title: 'Lucknow Campus', tag: 'Workshops', image: '/images/events/real/lucknow-1.jpg' },
+  { title: 'Pitch Nights', tag: 'Business Club', image: '/images/clubs/real/business-1.jpg' },
+  { title: 'Noida Campus', tag: 'Seminars', image: '/images/events/real/noida-1.jpg' },
+  { title: 'Evening Jams', tag: 'Culture', image: '/images/clubs/real/cultural-2.jpg' },
 ];
 
 export default function CampusLifePage({ activeCampus = 'all' }) {
@@ -112,21 +98,85 @@ export default function CampusLifePage({ activeCampus = 'all' }) {
           </motion.div>
         </div>
 
-        {/* Interactive Expanding Moments Accordion */}
+        {/* Kinetic Dual-Track Campus Life Filmstrip */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.5 }}
-          className="rounded-3xl bg-[#0E1116] p-4 sm:p-6 shadow-2xl border border-[#0E1116]"
+          className="relative -mx-4 sm:-mx-6 lg:-mx-8 py-10 sm:py-12 bg-[#07080B] border-y border-white/10 overflow-hidden space-y-5"
         >
-          <div className="flex items-center justify-between px-2 pb-4 text-white">
-            <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#FDE047] font-semibold">
-              Interactive Moments Strip
-            </span>
-            <span className="text-[11px] font-mono text-white/60">Click any panel to expand</span>
+          {/* Side edge fades */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#07080B] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#07080B] to-transparent z-10" />
+
+          {/* Row 1 — Smooth Left Drift */}
+          <div className="overflow-hidden">
+            <motion.div
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: 32, ease: 'linear', repeat: Infinity }}
+              className="flex gap-4 sm:gap-5 w-max px-4"
+            >
+              {[...FILMSTRIP_ROW_1, ...FILMSTRIP_ROW_1].map((item, idx) => (
+                <div
+                  key={`r1-${idx}`}
+                  className="group relative w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shrink-0 border border-white/12 bg-[#161A23] shadow-xl"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07080B]/85 via-transparent to-transparent" />
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between text-white">
+                    <div>
+                      <span className="block text-[10px] font-mono uppercase tracking-wider text-[#FDE047]">
+                        {item.tag}
+                      </span>
+                      <span className="font-display font-bold text-base sm:text-lg leading-tight">
+                        {item.title}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
           </div>
-          <InteractiveSelector items={LIFE_MOMENTS} />
+
+          {/* Row 2 — Counter-Drift Right */}
+          <div className="overflow-hidden">
+            <motion.div
+              animate={{ x: ['-50%', '0%'] }}
+              transition={{ duration: 36, ease: 'linear', repeat: Infinity }}
+              className="flex gap-4 sm:gap-5 w-max px-4"
+            >
+              {[...FILMSTRIP_ROW_2, ...FILMSTRIP_ROW_2].map((item, idx) => (
+                <div
+                  key={`r2-${idx}`}
+                  className="group relative w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shrink-0 border border-white/12 bg-[#161A23] shadow-xl"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07080B]/85 via-transparent to-transparent" />
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between text-white">
+                    <div>
+                      <span className="block text-[10px] font-mono uppercase tracking-wider text-[#2DD4BF]">
+                        {item.tag}
+                      </span>
+                      <span className="font-display font-bold text-base sm:text-lg leading-tight">
+                        {item.title}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* Verification Notice */}
