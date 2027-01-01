@@ -8,6 +8,23 @@ import {
 } from '../data/pwioiData';
 import DataStatusBadge from './ui/DataStatusBadge';
 import EventDetailModal from './EventDetailModal';
+import ImageStreamHero from './ui/ImageStreamHero';
+
+// 12 authentic local PWIOI campus, event, and club photos for the 3D perspective corridor
+const STREAM_IMAGES = [
+  { src: '/images/events/real/bengaluru-1.jpg', alt: 'PWIOI Bengaluru campus moment' },
+  { src: '/images/clubs/real/tech-1.jpg', alt: 'PWIOI Tech Club build sprint' },
+  { src: '/images/events/real/noida-1.jpg', alt: 'PWIOI Noida campus event' },
+  { src: '/images/clubs/real/robotics-1.jpg', alt: 'PWIOI Robotics Club hardware lab' },
+  { src: '/images/events/real/pune-1.jpg', alt: 'PWIOI Pune student gathering' },
+  { src: '/images/clubs/real/business-1.jpg', alt: 'PWIOI Business Club pitch session' },
+  { src: '/images/events/real/lucknow-1.jpg', alt: 'PWIOI Lucknow campus workshop' },
+  { src: '/images/clubs/real/cultural-1.jpg', alt: 'PWIOI Cultural Club performance' },
+  { src: '/images/events/real/bengaluru-2.jpg', alt: 'PWIOI Bengaluru student session' },
+  { src: '/images/clubs/real/content-1.jpg', alt: 'PWIOI Content Club photothon' },
+  { src: '/images/events/real/pune-2.jpg', alt: 'PWIOI Pune workshop activity' },
+  { src: '/images/clubs/real/sports-1.jpg', alt: 'PWIOI Sports Club tournament' },
+];
 
 export default function CommunityFeedSection({
   activeCampus = 'all',
@@ -39,23 +56,72 @@ export default function CommunityFeedSection({
   return (
     <section
       id="community-feed"
-      className="py-20 sm:py-28 bg-[#F2F1EC] border-t border-[#E4E2DA]"
+      className="bg-[#F2F1EC] border-t border-[#E4E2DA] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.18em] text-[#714B67] font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF4D29]" />
+      {/* Dramatic 3D Perspective Dual-Rail Image Stream Hero Banner */}
+      <ImageStreamHero
+        images={STREAM_IMAGES}
+        cards={9}
+        speed={20}
+        axis={56}
+        className="w-full h-[500px] sm:h-[580px] lg:h-[640px] bg-[#0B0D12] border-b border-white/10"
+      >
+        {/* Subtle dark scrim so foreground headline pops cleanly over the moving 3D corridor */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D12]/80 via-[#0B0D12]/25 to-[#0B0D12]/90"
+        />
+
+        <div className="relative z-10 flex h-full flex-col items-center justify-between py-12 sm:py-16 px-5 text-center">
+          <div className="max-w-4xl mx-auto">
+            <p className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-mono uppercase tracking-[0.18em] text-[#FDE047] font-semibold mb-4">
+              <Sparkles className="w-3.5 h-3.5" />
               <span>Unified Campus Community Feed</span>
             </p>
-            <h2 className="font-hand font-bold text-5xl sm:text-6xl text-[#0E1116] leading-[1.02]">
+            <h2 className="font-hand font-bold text-5xl sm:text-7xl lg:text-[5.25rem] text-white leading-[0.98] drop-shadow-[0_10px_40px_rgba(0,0,0,0.85)]">
               Across all four campuses.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#5F6672] max-w-2xl">
-              Explore verified PWIOI workshops, seminars, club events, student activities, and
-              outcomes in one filterable feed — every card clearly shows its data source.
-            </p>
+          </div>
+
+          <p className="max-w-xl text-sm sm:text-base text-white/85 bg-[#0B0D12]/60 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/10 leading-relaxed">
+            Explore verified PWIOI workshops, seminars, club events, student activities, and
+            outcomes from Bengaluru, Noida, Pune, and Lucknow — every card shows its source.
+          </p>
+        </div>
+      </ImageStreamHero>
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20">
+        {/* Filter Controls Row */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onChangeCampus && onChangeCampus('all')}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[40px] border ${
+                activeCampus === 'all'
+                  ? 'bg-[#0E1116] text-white border-[#0E1116]'
+                  : 'bg-white text-[#4A515E] border-[#E4E2DA] hover:border-[#0E1116]'
+              }`}
+            >
+              All Campuses
+            </button>
+            {CORE_CAMPUSES.map((c) => {
+              const active = activeCampus === c.slug;
+              return (
+                <button
+                  key={c.slug}
+                  type="button"
+                  onClick={() => onChangeCampus && onChangeCampus(c.slug)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[40px] border ${
+                    active
+                      ? 'bg-[#714B67] text-white border-[#714B67]'
+                      : 'bg-white text-[#4A515E] border-[#E4E2DA] hover:border-[#714B67]'
+                  }`}
+                >
+                  {c.shortLabel}
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -73,38 +139,6 @@ export default function CommunityFeedSection({
               {filteredItems.length} item{filteredItems.length === 1 ? '' : 's'}
             </span>
           </div>
-        </div>
-
-        {/* Campus Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 mb-4">
-          <button
-            type="button"
-            onClick={() => onChangeCampus && onChangeCampus('all')}
-            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[40px] border ${
-              activeCampus === 'all'
-                ? 'bg-[#0E1116] text-white border-[#0E1116]'
-                : 'bg-white text-[#4A515E] border-[#E4E2DA] hover:border-[#0E1116]'
-            }`}
-          >
-            All Campuses
-          </button>
-          {CORE_CAMPUSES.map((c) => {
-            const active = activeCampus === c.slug;
-            return (
-              <button
-                key={c.slug}
-                type="button"
-                onClick={() => onChangeCampus && onChangeCampus(c.slug)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[40px] border ${
-                  active
-                    ? 'bg-[#714B67] text-white border-[#714B67]'
-                    : 'bg-white text-[#4A515E] border-[#E4E2DA] hover:border-[#714B67]'
-                }`}
-              >
-                {c.shortLabel}
-              </button>
-            );
-          })}
         </div>
 
         {/* Category Filter Pills */}
@@ -137,9 +171,9 @@ export default function CommunityFeedSection({
                 return (
                   <motion.article
                     key={item.id}
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={{ opacity: 0.92, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.12 }}
+                    viewport={{ once: true, amount: 0.05 }}
                     transition={{ duration: 0.35, delay: (idx % 3) * 0.05 }}
                     className={`group bg-white rounded-3xl overflow-hidden border border-[#E4E2DA] hover:border-[#714B67]/40 hover:shadow-xl transition-all flex flex-col ${
                       isFeatured ? 'md:col-span-2 lg:flex-row' : ''
