@@ -1,19 +1,7 @@
 import React, { useState } from 'react';
 import { BookOpen, Info, ExternalLink, Layers } from 'lucide-react';
-import { OFFICIAL_SCHOOLS, OFFICIAL_CORE_SKILLSETS, OFFICIAL_URLS } from '../data/pwioiData';
+import { OFFICIAL_SCHOOLS, OFFICIAL_URLS } from '../data/pwioiData';
 import DataStatusBadge from './ui/DataStatusBadge';
-import PanoramicSpreadHero from './ui/PanoramicSpreadHero';
-
-const DOMAIN_IMAGES = [
-  '/images/clubs/real/tech-1.jpg',
-  '/images/events/real/bengaluru-4.jpg',
-  '/images/clubs/real/robotics-1.jpg',
-  '/images/events/real/bengaluru-2.jpg',
-  '/images/events/real/lucknow-2.jpg',
-  '/images/clubs/real/content-1.jpg',
-  '/images/clubs/real/business-1.jpg',
-  '/images/events/real/noida-1.jpg',
-];
 
 const DEMO_SEMESTERS = {
   1: ['Sem 1: Programming Foundations & Web Core (Demo)', 'Sem 2: DSA Essentials & UI Prototyping (Demo)'],
@@ -23,13 +11,7 @@ const DEMO_SEMESTERS = {
 };
 
 export default function OfficialAcademicsSkills() {
-  const [schoolFilter, setSchoolFilter] = useState('ALL');
   const [selectedYear, setSelectedYear] = useState(1);
-
-  const visibleSkillsets =
-    schoolFilter === 'ALL'
-      ? OFFICIAL_CORE_SKILLSETS
-      : OFFICIAL_CORE_SKILLSETS.filter((s) => s.school === schoolFilter);
 
   return (
     <section className="py-16 sm:py-24 bg-[#FAFAF7] text-[#0E1116] border-t border-[#E4E2DA]">
@@ -139,66 +121,6 @@ export default function OfficialAcademicsSkills() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* All 12 Official Core Skillsets Domains — Panoramic 3D Spread Hero */}
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="font-hand font-bold text-4xl sm:text-5xl text-[#714B67]">
-                12 Verified Core Skillsets Domains
-              </h3>
-              <p className="text-sm text-[#5F6672] mt-1">
-                Extracted directly from pwioi.club/showcase/skills — scroll below to unspool the 3D
-                polaroid spread.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {['ALL', 'SOT', 'SOM'].map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setSchoolFilter(key)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-semibold border cursor-pointer min-h-[38px] ${
-                    schoolFilter === key
-                      ? 'bg-[#714B67] text-white border-[#714B67]'
-                      : 'bg-white text-[#4A515E] border-[#E4E2DA]'
-                  }`}
-                >
-                  {key === 'ALL' ? 'All Domains' : key}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <PanoramicSpreadHero
-          eyebrow={schoolFilter === 'ALL' ? 'SOT & SOM Core Skillsets' : `${schoolFilter} Domains`}
-          title="12 Core Skillsets."
-          description="Scroll to unspool every verified PWIOI skill domain across engineering, AI, data, product, marketing, and leadership."
-          items={visibleSkillsets.slice(0, 8).map((dom, idx) => ({
-            src: DOMAIN_IMAGES[idx % DOMAIN_IMAGES.length],
-            alt: dom.domain,
-            badge: dom.school,
-            title: dom.domain,
-            subtitle: dom.skills.slice(0, 3).join(' · '),
-          }))}
-        />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <div className="flex flex-wrap gap-2 justify-center">
-          {visibleSkillsets.map((dom) => (
-            <span
-              key={dom.domain}
-              className="px-3.5 py-2 rounded-full bg-white border border-[#E4E2DA] text-xs font-medium text-[#0E1116]"
-            >
-              <strong className="text-[#714B67]">{dom.school}</strong> · {dom.domain}
-            </span>
-          ))}
         </div>
       </div>
     </section>
