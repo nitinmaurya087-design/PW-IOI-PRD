@@ -13,8 +13,8 @@ const NAV_LINKS = [
   { to: '/academics', label: 'Academics' },
   { to: '/campuses', label: 'Campuses' },
   { to: '/campus-life', label: 'Life' },
-  { to: '/mentors', label: 'Mentors' },
   { to: '/rockstars', label: 'Rockstars' },
+  { to: '/mentors', label: 'Mentors' },
 ];
 
 // Pages with a dark top hero/canvas keep transparent light-text header until scrolled
