@@ -299,7 +299,7 @@ export default function CampusCardsSection({ activeCampus, onSelectCampus }) {
                     )}
                   </div>
 
-                  <h3 className="font-hand font-bold text-4xl sm:text-5xl text-white leading-tight">
+                  <h3 className={`font-hand font-bold text-4xl sm:text-5xl leading-tight ${accent.text}`}>
                     PWIOI {campus.name}
                   </h3>
 
