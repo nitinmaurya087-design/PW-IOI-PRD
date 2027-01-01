@@ -35,7 +35,7 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           muted
           playsInline
           poster={SITE_CONFIG.media.heroPosterUrl}
-          className="w-full h-full object-cover opacity-80 brightness-[0.48] contrast-[1.12] saturate-[0.72] scale-[1.03]"
+          className="w-full h-full object-cover opacity-88 brightness-[0.62] contrast-[1.08] saturate-[0.78] scale-[1.03]"
           aria-hidden="true"
         >
           <source src={SITE_CONFIG.media.heroVideoUrl} type="video/mp4" />
@@ -46,7 +46,7 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 58% at 50% 48%, rgba(7,8,11,0.12) 0%, rgba(7,8,11,0.48) 52%, rgba(7,8,11,0.88) 82%, #07080B 100%)',
+              'radial-gradient(ellipse 72% 62% at 50% 48%, rgba(7,8,11,0.06) 0%, rgba(7,8,11,0.36) 54%, rgba(7,8,11,0.78) 84%, #07080B 100%)',
           }}
         />
 
@@ -55,15 +55,15 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 46% 36% at 50% 50%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 45%, transparent 75%)',
+              'radial-gradient(ellipse 48% 38% at 50% 50%, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 45%, transparent 75%)',
           }}
         />
 
         {/* Deep Top & Bottom Edge Vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#07080B]/85 via-transparent to-[#07080B]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07080B]/70 via-transparent to-[#07080B]/92" />
 
         {/* Deep Left & Right Side Vignette */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07080B]/80 via-transparent to-[#07080B]/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07080B]/62 via-transparent to-[#07080B]/62" />
       </motion.div>
 
       {/* Center Content — Crisp Light Focus Over Dark-Mode Video */}
