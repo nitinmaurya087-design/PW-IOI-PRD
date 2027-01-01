@@ -25,7 +25,7 @@ export default function MentorsSection() {
 
           <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#5F6672] leading-relaxed">
             Core SOT &amp; SOM leadership plus 24 verified practitioners from IITs, IIMs, Google,
-            Amazon, Razorpay, and high-growth startups — hover any portrait to bring it into color.
+            Amazon, Razorpay, and high-growth startups.
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export default function MentorsSection() {
                     alt={member.name}
                     src={member.photo}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-white/90 backdrop-blur-md p-3 border border-white/60 shadow-sm">
                     <div className="flex items-start justify-between gap-2">
