@@ -22,6 +22,7 @@ export default function EventsSection({
   activeCampus,
   onResetCampus,
   onOpenGalleryForEvent,
+  middleSlot = null,
 }) {
   const [tab, setTab] = useState('upcoming'); // 'upcoming' | 'past'
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
@@ -135,7 +136,12 @@ export default function EventsSection({
             }}
           />
         )}
+      </div>
 
+      {/* Optional Middle Showcase (e.g. Official Events Directory + 3D TiltedGridHero Reel) */}
+      {middleSlot}
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
         {/* Events Editorial Ticket List or PRD-Compliant Empty State */}
         <AnimatePresence mode="wait">
           {filteredEvents.length > 0 ? (
