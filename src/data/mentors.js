@@ -1,0 +1,62 @@
+// 24 REAL PWIOI Mentors & Core Leadership (SOT & SOM ONLY — Dr. Satishpuri Gosavi / SOH removed per PRD)
+// Photos provided directly via user's Google Drive folder, locally optimized to /images/mentors/real/
+
+export const LEADERSHIP = [
+  {
+    id: 'lead-1',
+    name: 'Gopal Sharma',
+    roleCompany: 'COO · Physics Wallah & PW Institute of Innovation',
+    education: 'B.Tech (Gold Medalist), IIT-BHU · 14+ yrs exp.',
+    mentorsIn: 'Leadership & Strategy · All Years',
+    school: 'SOT & SOM',
+    linkedin: 'https://www.linkedin.com/school/pw-ioi',
+    photo: '/images/mentors/real/Gopal-Sharma.jpg',
+  },
+  {
+    id: 'lead-2',
+    name: 'Mohammad Fraz',
+    roleCompany: 'Head of Academics & Director (Bengaluru) · Ex-Google · LearnYard',
+    education: 'B.Tech, DTU Delhi',
+    mentorsIn: 'DSA & Systems · Year 1–3',
+    school: 'SOT',
+    linkedin: 'https://www.linkedin.com/school/pw-ioi',
+    photo: '/images/mentors/real/Mohammad-Fraz.jpg',
+  },
+  {
+    id: 'lead-3',
+    name: 'Nandini Sen',
+    roleCompany: 'Dean of Management · Ex-McKinsey',
+    education: 'MBA, IIM Ahmedabad',
+    mentorsIn: 'Strategy & Venture · Year 1–4',
+    school: 'SOM',
+    linkedin: 'https://linkedin.com',
+    photo: '/images/mentors/lead-3.jpg',
+  },
+];
+
+export const MENTORS = [
+  { id: 'm-1', name: 'Abhay', roleCompany: 'Technical Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Core CS & DSA · Year 1–2', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Abhay.jpg' },
+  { id: 'm-2', name: 'Abhijeet Kar', roleCompany: 'Industry Mentor · Ex-Samsung', education: 'School of Technology', mentorsIn: 'Full-Stack & Systems · Year 1–3', linkedin: 'https://www.linkedin.com/school/pw-ioi', photo: '/images/mentors/real/Abhijeet-kar.jpg' },
+  { id: 'm-3', name: 'Dharmaraj Pawale', roleCompany: 'Senior Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Software Engineering · Year 2–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Dharmaraj-Pawale.jpg' },
+  { id: 'm-4', name: 'Divyanshi Bhadoria', roleCompany: 'Mentor · PWIOI', education: 'School of Management', mentorsIn: 'Product & Strategy · Year 1–2', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Divyanshi-Bhadoria.jpg' },
+  { id: 'm-5', name: 'Mohammad Azam Khan', roleCompany: 'Technical Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Backend & APIs · Year 2–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Mohammad-Azam-Khan.jpg' },
+  { id: 'm-6', name: 'Natasha Dahiya', roleCompany: 'Mentor · PWIOI', education: 'School of Management', mentorsIn: 'Growth & Marketing · Year 1–2', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Natasha-Dahiya.jpg' },
+  { id: 'm-7', name: 'Nisha Chaube', roleCompany: 'Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Web & UI Engineering · Year 1–2', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Nisha-Chaube.jpg' },
+  { id: 'm-8', name: 'Nitin M', roleCompany: 'Industry Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Applied AI & Systems · Year 2–4', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Nitin-M.jpg' },
+  { id: 'm-9', name: 'Paras Chauhan', roleCompany: 'Technical Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'DSA & Problem Solving · Year 1–2', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Paras-Chauhan.jpg' },
+  { id: 'm-10', name: 'Pradyumn Tripathi', roleCompany: 'Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Full-Stack Web · Year 1–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Pradyumn-Tripathi.jpg' },
+  { id: 'm-11', name: 'Prerit Saxena', roleCompany: 'Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Cloud & DevOps · Year 2–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Prerit-Saxena.jpg' },
+  { id: 'm-12', name: 'Ram Gopinath', roleCompany: 'Senior Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'System Architecture · Year 2–4', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Ram-Gopinath.jpg' },
+  { id: 'm-13', name: 'Rishav Upadhyay', roleCompany: 'Technical Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'AI & Data Science · Year 2–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Rishav-Upadhyay.jpg' },
+  { id: 'm-14', name: 'Satya Sai Siva Rama Krishna', roleCompany: 'Technical Mentor · Ex-Amazon', education: 'School of Technology', mentorsIn: 'DSA & Machine Learning · Year 2–4', linkedin: 'https://www.linkedin.com/school/pw-ioi', photo: '/images/mentors/real/Satya-Sai-Siva-Rama-Krishna.jpg' },
+  { id: 'm-15', name: 'Saundarya Deepak', roleCompany: 'Mentor · PWIOI', education: 'School of Management', mentorsIn: 'Brand & Strategy · Year 1–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Saundarya-Deepak.jpg' },
+  { id: 'm-16', name: 'Saurabh Moharikar', roleCompany: 'Technical Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'PostgreSQL & Backend · Year 2–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Saurabh-Moharikar.jpg' },
+  { id: 'm-17', name: 'Shivansh Sahu', roleCompany: 'Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'React & Frontend · Year 1–2', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Shivansh-Sahu.jpg' },
+  { id: 'm-18', name: 'Shubham Bansal', roleCompany: 'Industry Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Engineering & Scale · Year 2–4', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Shubham-Bansal.jpg' },
+  { id: 'm-19', name: 'Sujeet Kumar', roleCompany: 'Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Core CS & Algorithms · Year 1–2', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Sujeet-Kumar.jpg' },
+  { id: 'm-20', name: 'Suryansh Singh', roleCompany: 'Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Mobile & Product · Year 1–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Suryansh-Singh.jpg' },
+  { id: 'm-21', name: 'Syed Zabi Ulla', roleCompany: 'Technical Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Databases & Cloud · Year 2–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Syed-Zabi-Ulla.jpg' },
+  { id: 'm-22', name: 'Taqi Ur Rehman Niazi', roleCompany: 'Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'Full-Stack Projects · Year 1–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Taqi-Ur-Rehman-Niazi.jpg' },
+  { id: 'm-23', name: 'Usama Ameen', roleCompany: 'Mentor · PWIOI', education: 'School of Technology', mentorsIn: 'AI & Python · Year 1–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Usama-Ameen.jpg' },
+  { id: 'm-24', name: 'Utpal Tripathi', roleCompany: 'Mentor · PWIOI', education: 'School of Management', mentorsIn: 'Operations & Analytics · Year 2–3', linkedin: 'https://linkedin.com', photo: '/images/mentors/real/Utpal-Tripathi.jpg' },
+];

@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #FAFAF7;
+  --color-paper-warm: #F2F1EC;
+  --color-ink: #0E1116;
+  --color-ink-soft: #262B35;
+  --color-muted: #5F6672;
+  --color-line: #E4E2DA;
+  --color-line-dark: #232833;
+  --color-signal: #FF4D29;
+  --color-signal-hover: #E53C19;
+  --color-indigo-brand: #2D31FA;
+  --color-emerald-ok: #0F8A5F;
+  --color-odoo-plum: #714B67;
+  --color-odoo-plum-deep: #2B1726;
+  --color-odoo-teal: #017E84;
+  --color-odoo-gold: #FBBF24;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 16.5px;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-hand {
+    font-family: "Caveat", cursive;
+    letter-spacing: 0.005em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural grid texture */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 24, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* GSAP Card Fan Carousel responsive sizing */
+.fan-layout {
+  height: 22rem;
+}
+@media (min-width: 480px) {
+  .fan-layout {
+    height: 24rem;
+  }
+}
+@media (min-width: 640px) {
+  .fan-layout {
+    height: 26rem;
+  }
+}
+@media (min-width: 768px) {
+  .fan-layout {
+    height: 29rem;
+  }
+}
+@media (min-width: 1024px) {
+  .fan-layout {
+    height: 31rem;
+  }
+}
+
+.fan-card {
+  position: absolute;
+  width: 13.5rem;
+  height: 18rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(14, 17, 22, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: #0E1116;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+@media (min-width: 640px) {
+  .fan-card {
+    width: 15.5rem;
+    height: 20.5rem;
+  }
+}
+@media (min-width: 768px) {
+  .fan-card {
+    width: 17rem;
+    height: 22.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .fan-card {
+    width: 18.5rem;
+    height: 24rem;
+  }
+}
+
+/* Smooth Editorial Team Marquee (pauses on hover, respects reduced motion) */
+@keyframes team-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-team-marquee {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: team-marquee-scroll 48s linear infinite;
+}
+
+.animate-team-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-team-marquee {
+    animation: none;
+    overflow-x: auto;
+    width: 100%;
+  }
+}
