@@ -74,10 +74,10 @@ export default function HeroSection({ onExploreCampuses, onOpenVideoModal }) {
           transition={{ duration: 0.6, ease: EASE }}
           className="flex flex-col items-center select-none"
         >
-          <h1 className="font-hand font-bold text-8xl sm:text-[9.5rem] lg:text-[11rem] leading-[0.82] text-[#0A0B0F] drop-shadow-[0_0_28px_rgba(255,255,255,0.55)]">
+          <h1 className="font-hand font-bold text-8xl sm:text-[9.5rem] lg:text-[11rem] leading-[0.82] text-white/95 drop-shadow-[0_10px_40px_rgba(0,0,0,0.55)]">
             PW
           </h1>
-          <p className="font-hand font-bold text-4xl sm:text-6xl lg:text-7xl leading-none text-[#FACC15] text-center mt-2 drop-shadow-[0_10px_38px_rgba(250,204,21,0.28)]">
+          <p className="font-hand font-bold text-4xl sm:text-6xl lg:text-7xl leading-none text-[#FDE047]/95 text-center mt-2 drop-shadow-[0_8px_30px_rgba(0,0,0,0.6)]">
             Institute of Innovation
           </p>
         </motion.div>
