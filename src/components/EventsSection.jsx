@@ -71,54 +71,66 @@ export default function EventsSection({
             </h2>
           </div>
 
-          {/* Upcoming / Past Segmented Tabs */}
-          <div className="inline-flex p-1.5 rounded-full bg-white border border-[#E4E2DA] self-start lg:self-auto">
+          {/* Upcoming / Past Segmented Tabs — Dark Animated Track */}
+          <div className="inline-flex p-1.5 rounded-full bg-[#0E1116] border border-white/15 shadow-lg self-start lg:self-auto">
             {[
               { id: 'upcoming', label: 'Upcoming' },
               { id: 'past', label: 'Past Recaps' },
             ].map((item) => {
               const active = tab === item.id;
               return (
-                <button
+                <motion.button
                   key={item.id}
                   type="button"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => setTab(item.id)}
                   className={`relative px-5 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer min-h-[44px] ${
-                    active ? 'text-white' : 'text-[#5F6672] hover:text-[#0E1116]'
+                    active ? 'text-[#07080B]' : 'text-white/75 hover:text-white'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="events-tab-pill"
-                      transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                      className="absolute inset-0 rounded-full bg-[#0E1116]"
+                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#FDE047] shadow-[0_0_20px_rgba(253,224,71,0.35)]"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
         </div>
 
-        {/* Category Filter Pills (human-readable labels) */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
-          <Filter className="w-4 h-4 text-[#5F6672] shrink-0 mr-1" aria-hidden="true" />
+        {/* Category Filter Pills — Dark Animated Buttons */}
+        <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-8">
+          <Filter className="w-4 h-4 text-[#714B67] shrink-0 mr-1" aria-hidden="true" />
           {EVENT_CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
             return (
-              <button
+              <motion.button
                 key={cat}
                 type="button"
+                whileHover={{ y: -2, scale: 1.04 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer min-h-[40px] border ${
+                className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer min-h-[42px] border shadow-md transition-colors ${
                   active
-                    ? 'bg-[#FF4D29] text-white border-[#FF4D29]'
-                    : 'bg-white text-[#4A515E] border-[#E4E2DA] hover:border-[#0E1116]'
+                    ? 'bg-[#07080B] text-[#FDE047] border-[#FDE047] shadow-[0_6px_22px_rgba(253,224,71,0.28)]'
+                    : 'bg-[#0E1116] text-white/90 border-white/15 hover:border-[#FF4D29]/70 hover:text-white'
                 }`}
               >
-                {cat}
-              </button>
+                {active && (
+                  <motion.span
+                    layoutId="events-cat-glow"
+                    transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                    className="absolute inset-0 rounded-full ring-2 ring-[#FDE047]/40 pointer-events-none"
+                  />
+                )}
+                <span className="relative z-10">{cat}</span>
+              </motion.button>
             );
           })}
         </div>
