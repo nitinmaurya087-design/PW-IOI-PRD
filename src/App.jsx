@@ -17,6 +17,7 @@ import AcademicsSection from './components/AcademicsSection';
 import OfficialAcademicsSkills from './components/OfficialAcademicsSkills';
 import MentorsSection from './components/MentorsSection';
 import PortalDrawer from './components/PortalDrawer';
+import GlobalSearchModal from './components/GlobalSearchModal';
 import Footer from './components/Footer';
 import SmoothScroll from './components/SmoothScroll';
 import { EVENTS as INITIAL_EVENTS } from './data/events';
@@ -65,7 +66,20 @@ export default function App() {
   const [activeCampus, setActiveCampus] = useState(getInitialCampus);
   const [events, setEvents] = useState(INITIAL_EVENTS);
   const [portalOpen, setPortalOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [reelOpen, setReelOpen] = useState(false);
+
+  // Global Cmd/Ctrl + K search shortcut
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const handleChangeCampus = useCallback(
     (slug, goToEvents = false) => {
@@ -102,11 +116,20 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF7] text-[#0E1116]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#FDE047] focus:text-[#07080B] focus:font-semibold focus:text-sm focus:shadow-xl"
+      >
+        Skip to main content
+      </a>
       <SmoothScroll />
       <ScrollToTop />
-      <Navbar onOpenPortal={() => setPortalOpen(true)} />
+      <Navbar
+        onOpenPortal={() => setPortalOpen(true)}
+        onOpenSearch={() => setSearchOpen(true)}
+      />
 
-      <main>
+      <main id="main-content">
         <Routes>
           {/* Dedicated Home / About Page — Hero + About + Unified Campus Community Feed */}
           <Route
@@ -114,6 +137,7 @@ export default function App() {
             element={
               <HomePage
                 onOpenVideoModal={() => setReelOpen(true)}
+                onOpenPortal={() => setPortalOpen(true)}
                 activeCampus={activeCampus}
                 onChangeCampus={(slug) => handleChangeCampus(slug, false)}
               />
@@ -250,6 +274,9 @@ export default function App() {
       </main>
 
       <Footer onOpenPortal={() => setPortalOpen(true)} />
+
+      {/* Accessible Global Search Modal (Cmd/Ctrl + K) */}
+      <GlobalSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {/* Phase 2 Interactive Demo Drawer */}
       <PortalDrawer

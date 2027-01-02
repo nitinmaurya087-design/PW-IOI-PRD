@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, UserCircle2 } from 'lucide-react';
+import { Menu, X, ArrowUpRight, UserCircle2, Search } from 'lucide-react';
 import ShinyButton from './ui/ShinyButton';
 import TextRoll from './ui/TextRoll';
 
@@ -20,7 +20,7 @@ const NAV_LINKS = [
 // Pages with a dark top hero/canvas keep transparent light-text header until scrolled
 const DARK_TOP_ROUTES = new Set(['/', '/gallery', '/academics', '/campuses', '/campus-life', '/rockstars']);
 
-export default function Navbar({ onOpenPortal }) {
+export default function Navbar({ onOpenPortal, onOpenSearch }) {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -106,6 +106,17 @@ export default function Navbar({ onOpenPortal }) {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          {onOpenSearch && (
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              aria-label="Search site (Cmd+K)"
+              title="Search (⌘K)"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors cursor-pointer shrink-0"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+          )}
           <ShinyButton
             onClick={onOpenPortal}
             size="sm"

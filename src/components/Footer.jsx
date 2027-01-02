@@ -79,11 +79,13 @@ export default function Footer({ onOpenPortal }) {
               {[
                 { label: 'About', to: '/' },
                 { label: 'Events Feed', to: '/events' },
-                { label: 'SOT & SOM Curriculum', to: '/academics' },
-                { label: 'Student Clubs', to: '/clubs' },
-                { label: 'Four Campuses', to: '/campuses' },
                 { label: 'Gallery & Reels', to: '/gallery' },
-                { label: 'Leadership & 24 Mentors', to: '/mentors' },
+                { label: 'Student Clubs', to: '/clubs' },
+                { label: 'SOT & SOM Curriculum', to: '/academics' },
+                { label: 'Four Campuses', to: '/campuses' },
+                { label: 'Campus Life', to: '/campus-life' },
+                { label: 'Student Outcomes', to: '/rockstars' },
+                { label: 'Leadership & Mentors', to: '/mentors' },
               ].map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="hover:text-[#FF4D29] transition-colors">

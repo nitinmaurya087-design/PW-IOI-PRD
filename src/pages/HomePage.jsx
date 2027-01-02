@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Linkedin, Award } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import CommunityFeedSection from '../components/CommunityFeedSection';
+import StudentResourcesSection from '../components/StudentResourcesSection';
 import ClosingCTASection from '../components/ClosingCTASection';
 import ScrollHighlightText from '../components/ui/ScrollHighlightText';
 import ShinyButton from '../components/ui/ShinyButton';
@@ -56,7 +57,7 @@ const SCHOOL_HEADS = [
   },
 ];
 
-export default function HomePage({ onOpenVideoModal, activeCampus = 'all', onChangeCampus }) {
+export default function HomePage({ onOpenVideoModal, onOpenPortal, activeCampus = 'all', onChangeCampus }) {
   const navigate = useNavigate();
 
   return (
@@ -227,6 +228,8 @@ export default function HomePage({ onOpenVideoModal, activeCampus = 'all', onCha
           </div>
         </div>
       </section>
+
+      <StudentResourcesSection onOpenPortal={onOpenPortal} />
 
       <ClosingCTASection
         onExploreCampuses={() => navigate('/campuses')}
